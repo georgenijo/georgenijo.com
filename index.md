@@ -1,8 +1,8 @@
 # George Nijo — the factory that builds the software
 
-Software engineer in Boston. Snapshot 2026-10-29 (UTC).
+Software engineer in Boston. Snapshot 2026-11-04 (UTC).
 
-I turned agent-orchestrated delivery into a repeatable system: explicit model routing, fanned-out subagents, one independent cross-model review, and verification against the running build. The output is measurable — 7,691 GitHub contributions and 1,237 pull requests across 19 repositories in 2026 so far, against 129 contributions in 2025.
+I turned agent-orchestrated delivery into a repeatable system: explicit model routing, fanned-out subagents, one independent cross-model review, and verification against the running build. The output is measurable — 8,153 GitHub contributions and 1,290 pull requests across 20 repositories in 2026 so far, against 129 contributions in 2025.
 
 The [animated homepage](https://georgenijo.com/) presents this snapshot. The [paper dossier](https://georgenijo.com/dossier.html) preserves the September 28, 2026 edition. The [terminal version](https://georgenijo.com/terminal.html) is also available.
 
@@ -10,18 +10,18 @@ The [animated homepage](https://georgenijo.com/) presents this snapshot. The [pa
 
 | Metric | Value | Scope |
 |---|---:|---|
-| Monthly contribution rate | 79× | 2025 average 10.75/month vs. Feb–Oct 2026 average 850.8/month; October is partial. |
-| GitHub contributions in 2026 | 7,691 | Commits, PRs, reviews, and issues; 13,012 automated Lab snapshot commits excluded. |
-| Pull requests opened in 2026 | 1,237 | Opened, not merged; 3 in 2025. |
-| Repositories receiving commits | 19 | 2 in 2025; 85 owned repositories on GitHub. |
-| Lines changed, trailing 12 months | ~2.97M | ~2.45M added / ~526k deleted across 24 local owned repositories; author-matched non-merge commits on available default branches. |
-| Tokens in retained usage logs | 28.5B | Four Fleet machines; log cleanup can reduce the observed floor. |
-| murmur-app GitHub releases | 122 | Latest v0.52.2, published 2026-10-23. |
-| Personal skills | 75 | Collecting workstation; 5 hook events. |
+| Monthly contribution rate | 82× | 2025 average 10.75/month vs. Feb–Oct 2026 average 879.7/month; completed months only, excluding partial November. |
+| GitHub contributions in 2026 | 8,153 | Commits, PRs, reviews, and issues; 13,094 automated Lab snapshot commits excluded. |
+| Pull requests opened in 2026 | 1,290 | Opened, not merged; 3 in 2025. |
+| Repositories receiving commits | 20 | 2 in 2025; 87 owned repositories on GitHub. |
+| Lines changed, trailing 12 months | ~1.84M | ~1.59M added / ~249k deleted across 19 local owned repositories; author-matched non-merge commits on available default branches. |
+| Tokens in retained usage logs | 28.8B | Four Fleet machines; log cleanup can reduce the observed floor. |
+| murmur-app GitHub releases | 134 | Latest v0.59.3, published 2026-11-04. |
+| Personal skills | 22 | Collecting workstation; 5 hook events. |
 
 ## Clean contributions per month
 
-GitHub contribution-calendar activity, including private activity, minus automated Lab commits grouped by author date. October 2026 is partial, through October 29 (UTC).
+GitHub contribution-calendar activity, including private activity, minus automated Lab commits grouped by author date. November 2026 is partial, through November 4, 06:00 UTC.
 
 | Month | Contributions |
 |---|---:|
@@ -46,19 +46,20 @@ GitHub contribution-calendar activity, including private activity, minus automat
 | 2026-07 | 1,338 |
 | 2026-08 | 1,143 |
 | 2026-09 | 1,027 |
-| 2026-10 | 1,071 (partial) |
+| 2026-10 | 1,331 |
+| 2026-11 | 202 (partial) |
 
 ## Tokens by model
 
-Retained-log snapshot 2026-10-29; top five models.
+Retained-log snapshot 2026-11-04; top five models.
 
 | Model | Tokens |
 |---|---:|
-| GPT-5.6 Sol | 8,998,670,238 |
-| Opus 5.5 | 5,702,650,463 |
-| GPT-6 Astra | 3,584,293,131 |
+| GPT-5.6 Sol | 9,027,145,995 |
+| Opus 5.5 | 5,589,573,763 |
+| GPT-6 Astra | 3,580,525,928 |
+| GPT-6.1 Sol | 2,481,843,094 |
 | Opus 4.8 | 2,375,699,238 |
-| GPT-6.1 Sol | 1,961,920,727 |
 
 ## The factory
 
@@ -90,30 +91,30 @@ This page is the proof: it is served from the gateway, and the token counts abov
 
 ## Tools I built to make that possible
 
-- **Fleet** — Agent-native control plane for a personal Tailscale mesh. One manifest resolves who every box is; Tailscale supplies live IPs and online state, so neither I nor an agent ever hardcodes an address or guesses an SSH user. Covers discovery, remote exec, file transfer, service management, durable artifact publishing, shared skill distribution, and token-burn analytics. Python, ~9.5k LOC, 28 subcommands. Private.
-- **Family Host** — A personal Vercel, invite-only, running on my own hardware. Push a GitHub repo or container image and get an isolated HTTPS app on a real subdomain, plus persistent browser-based coding workspaces and managed Postgres. Systemd guard/monitor/backup timers, deploy locks, rollback, restore verification, secret scanning, synthetic checks. Python server + Node CLI, ~37k LOC, 169 commits. Private.
-- **CPA — personal AI gateway** — Every model provider behind one Anthropic-compatible API. A reverse proxy fronting Anthropic Opus/Sonnet/Fable and OpenAI GPT-6 Astra and GPT-5.6 Sol/Terra/Luna behind a single endpoint, with per-client metering, quotas, and dashboards. Python, ~19k LOC, 77 commits plus six extension modules. Private.
-- **Burn log** — Tracks what the agents cost against what they shipped. A collector walks usage data and git history across every repo and machine, aggregates through Fleet, and publishes a daily record correlating tokens spent to commits landed. Python pipeline + static page, 28.5B tokens in retained logs. Public — [georgenijo.com/burn](https://georgenijo.com/burn.html).
+- **Fleet** — Agent-native control plane for a personal Tailscale mesh. One manifest resolves who every box is; Tailscale supplies live IPs and online state, so neither I nor an agent ever hardcodes an address or guesses an SSH user. Covers discovery, remote exec, file transfer, service management, durable artifact publishing, shared skill distribution, and token-burn analytics. Python, ~77k source lines, 374 commits. Private.
+- **Family Host** — A personal Vercel, invite-only, running on my own hardware. Push a GitHub repo or container image and get an isolated HTTPS app on a real subdomain, plus persistent browser-based coding workspaces and managed Postgres. Systemd guard/monitor/backup timers, deploy locks, rollback, restore verification, secret scanning, synthetic checks. Python server + Node CLI, ~88k source lines, 456 commits. Private.
+- **CPA — personal AI gateway** — Every model provider behind one Anthropic-compatible API. A reverse proxy fronting Anthropic Opus/Sonnet/Fable and OpenAI GPT-6 Astra and GPT-5.6 Sol/Terra/Luna behind a single endpoint, with per-client metering, quotas, and dashboards. Python, ~19.2k source lines in Fleet’s CPA integration. Private.
+- **Burn log** — Tracks what the agents cost against what they shipped. A collector walks usage data and git history across every repo and machine, aggregates through Fleet, and publishes a daily record correlating tokens spent to commits landed. Python pipeline + static page, 28.8B tokens in retained logs. Public — [georgenijo.com/burn](https://georgenijo.com/burn.html).
 - **ssh-tui** — `ssh ssh.georgenijo.com` opens an interactive terminal. A Wish + Bubbletea server on the gateway mirrors the terminal site and embeds the same burn snapshot. Go. Public endpoint.
-- **Claude Code skills and hooks** — The agent loop itself, customized until it fits the doctrine. 75 personal skills covering repo cleanup, TDD, blast-radius analysis, decision logging, artifact publishing, and video generation, plus 5 hook events. Markdown, Python, shell. Private.
-- **agentos** — Collapses eleven scattered repos into one self-hosted agent OS. A single backend, one secrets ledger, and a `just`-driven dev loop unifying Claude Code, the Cursor bridge, Discord bots, Google and GitHub glue, the mesh nodes, and Home Assistant. Everything external is mocked in tests. Python, ~96k lines changed in 12 months, 196 commits. Private.
-- **agent-mesh** — A shared nervous system for agents that would otherwise collide. A local-first coordination fabric letting Claude Code, Codex CLI, Cursor CLI, and Aider discover each other, announce what they are touching, and read a shared blackboard of decisions. Go stdlib only. ~58k lines changed in 12 months, 209 commits. Public — [github.com/georgenijo/agent-mesh](https://github.com/georgenijo/agent-mesh).
+- **Claude Code skills and hooks** — The agent loop itself, customized until it fits the doctrine. 22 personal skills covering repo cleanup, TDD, blast-radius analysis, decision logging, artifact publishing, and video generation, plus 5 hook events. Markdown, Python, shell. Private.
+- **agentos** — Collapses eleven scattered repos into one self-hosted agent OS. A single backend, one secrets ledger, and a `just`-driven dev loop unifying Claude Code, the Cursor bridge, Discord bots, Google and GitHub glue, the mesh nodes, and Home Assistant. Everything external is mocked in tests. Python, ~139k source lines, 469 commits. Private.
+- **agent-mesh** — A shared nervous system for agents that would otherwise collide. A local-first coordination fabric letting Claude Code, Codex CLI, Cursor CLI, and Aider discover each other, announce what they are touching, and read a shared blackboard of decisions. Go stdlib only. ~59k source lines, 213 commits. Public — [github.com/georgenijo/agent-mesh](https://github.com/georgenijo/agent-mesh).
 - **usher** — The MCP broker, one front desk every agent talks to. Routes, trims, arbitrates, gates, and audits MCP traffic so agents face a single well-behaved surface. Context trimming is the load-bearing feature. Go. Public — [github.com/georgenijo/usher](https://github.com/georgenijo/usher).
 - **hangar** — Multi-session control plane for Claude Code, Codex, and friends. Runs and supervises many agent sessions at once, so parallel fan-out is an operation rather than a pile of terminal tabs. Rust. Public — [github.com/georgenijo/hangar](https://github.com/georgenijo/hangar).
-- **ghosthands** — Free, local computer-use for macOS, no cursor stolen. A small MLX model drives native macOS apps through the Accessibility tree, then replays the recorded flow with no model in the loop. Python, ~32k lines changed in 12 months. Public — [github.com/georgenijo/ghosthands](https://github.com/georgenijo/ghosthands).
+- **ghosthands** — Free, local computer-use for macOS, no cursor stolen. A small MLX model drives native macOS apps through the Accessibility tree, then replays the recorded flow with no model in the loop. Python, 24 default-branch commits. Public — [github.com/georgenijo/ghosthands](https://github.com/georgenijo/ghosthands).
 
 ## Products and selected projects
 
-- **murmur-app** — Local voice-to-text dictation for macOS, nothing leaves the machine. Tauri 2 with a Rust core (whisper-rs on the Metal GPU, cpal audio capture, global hotkey, clipboard paste) and a React/TypeScript front end. Rust + React/TypeScript, ~222k LOC, 1,358 commits, 122 GitHub releases; latest v0.52.2. Public — [github.com/georgenijo/murmur-app](https://github.com/georgenijo/murmur-app).
+- **murmur-app** — Local voice-to-text dictation for macOS, nothing leaves the machine. Tauri 2 with a Rust core (whisper-rs on the Metal GPU, cpal audio capture, global hotkey, clipboard paste) and a React/TypeScript front end. Rust + React/TypeScript, ~303k source lines, 1,886 commits, 134 GitHub releases; latest v0.59.3. Public — [github.com/georgenijo/murmur-app](https://github.com/georgenijo/murmur-app).
 - **aperture** — iOS film camera with a real vintage emulation pipeline. An AVFoundation capture engine feeding a Core Image and Metal chain that emulates film stocks rather than applying a filter. Swift. Public — [github.com/georgenijo/aperture](https://github.com/georgenijo/aperture).
-- **whoop-dashboard** — Personal health analytics with an AI coach on top. Pulls Whoop data into a dashboard that interprets rather than just plots, with a companion Oura version. TypeScript, ~160k lines changed in 12 months, 282 commits. Public — [github.com/georgenijo/whoop-dashboard](https://github.com/georgenijo/whoop-dashboard).
-- **St. Basil's Boston** — Church website rebuild, run as an agent ticket workflow. Next.js 14 App Router with Sanity CMS, Supabase, and Resend. Work enters as tickets and is executed by agents against acceptance checks. The oldest thread here: first commit March 2025, before any of this. TypeScript, ~86k lines changed in 12 months, 279 commits. Private repo, live site.
+- **whoop-dashboard** — Personal health analytics with an AI coach on top. Pulls Whoop data into a dashboard that interprets rather than just plots, with a companion Oura version. TypeScript, ~103k source lines, 392 commits. Public — [github.com/georgenijo/whoop-dashboard](https://github.com/georgenijo/whoop-dashboard).
+- **St. Basil's Boston** — Church website rebuild, run as an agent ticket workflow. Next.js 14 App Router with Sanity CMS, Supabase, and Resend. Work enters as tickets and is executed by agents against acceptance checks. The oldest thread here: first commit March 2025, before any of this. TypeScript, 350 default-branch commits. Private repo, live site.
 - **fleetmap** — Live map of what your Mac is actually running. A relationship-aware process and connection monitor: processes sized by RAM, colored by CPU, wired together by their live sockets. Swift + Go. Public — [github.com/georgenijo/fleetmap](https://github.com/georgenijo/fleetmap).
 - **Gauge** — Claude usage in the menu bar, and nothing else. A deliberately minimal macOS menu bar app showing consumption at a glance. Swift. Public — [github.com/georgenijo/Gauge](https://github.com/georgenijo/Gauge).
 
 ## How to read these numbers
 
-These are dated observations. GitHub contributions include commits, pull requests, reviews, and issues, with private activity included. Automated Lab snapshot commits are excluded using site main history. Lines changed covers locally available default branches, excludes duplicate worktrees, merges, and automated Lab snapshots, and matches George's author identity. It is a floor. Token counts cover logs currently retained on four machines, and can fall when older transcripts are removed; they are not a lifetime counter.
+These are dated observations. GitHub contributions include commits, pull requests, reviews, and issues, with private activity included. Automated Lab snapshot commits are excluded using site main history. Lines changed since 2025-11-04 covers 19 freshly fetched local default branches, excludes duplicate worktrees, merges, and automated Lab snapshots, and matches George's author identity. It is a floor; local repository coverage can change between collections. Project source-line counts include tracked code and tests, excluding dependencies and build output. Token counts cover logs currently retained on four machines, and can fall when older transcripts are removed; they are not a lifetime counter.
 
 Exact source timestamps and methodology: [site-metrics.json](/data/site-metrics.json). Usage data: [burn.json](/burn.json). Project metadata: [lab-projects.json](/data/lab-projects.json). Fleet health: [fleet-health.json](/data/fleet-health.json).
 

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-29T02:14:09Z",
+  "generatedAt": "2026-11-04T06:00:00Z",
   "source": "github-contribution-calendar, git-history, fleet-ccusage",
   "github": {
-    "rawContributions": 20703,
-    "automatedContributionsExcluded": 13012,
-    "contributions": 7691,
-    "pullRequestsOpened": 1237,
-    "repositoriesWithCommits": 19,
-    "ownedRepositories": 85,
+    "rawContributions": 21247,
+    "automatedContributionsExcluded": 13094,
+    "contributions": 8153,
+    "pullRequestsOpened": 1290,
+    "repositoriesWithCommits": 20,
+    "ownedRepositories": 87,
     "monthlyContributions": [
       [
         "2025-01",
@@ -96,32 +96,114 @@
       ],
       [
         "2026-10",
-        1071
+        1331
+      ],
+      [
+        "2026-11",
+        202
       ]
     ],
     "automatedByMonth": {
       "2026-07": 1013,
       "2026-08": 4415,
       "2026-09": 3906,
-      "2026-10": 3678
+      "2026-10": 3760
     },
     "method": "GitHub contribution calendar (commits, PRs, reviews, issues; private activity included), minus automated lab commits authored by George on site main, grouped by author date. GitHub Actions commits do not count toward George and are not subtracted. Current month is partial.",
-    "siteHistoryHead": "bd47cb7a34ded4b8aa955fefa06d8143e73a02d8"
+    "siteHistoryHead": "afcf863c3e6829c95f98fd6458a9dbf4262744dd",
+    "rateComparison": {
+      "from": "2026-02",
+      "through": "2026-10",
+      "completedMonths": 9,
+      "contributions": 7917,
+      "monthlyAverage": 879.6666666666666,
+      "baselineContributions": 129,
+      "baselineMonths": 12,
+      "ratio": 81.82945736434108,
+      "method": "Completed months only; partial November is excluded from the rate comparison."
+    }
   },
   "linesChanged": {
-    "repositoryCount": 24,
-    "added": 2445445,
-    "deleted": 525688,
-    "since": "2025-10-29",
-    "skipped": 2,
-    "method": "Author-matched non-merge commits on locally available default branches of owned repositories; duplicate worktrees and automated lab snapshots excluded."
+    "repositoryCount": 19,
+    "added": 1592405,
+    "deleted": 248826,
+    "since": "2025-11-04",
+    "through": "2026-11-04T06:00:00Z",
+    "skipped": 0,
+    "method": "Author-matched (George or georgenijo, case-insensitive) non-merge commits on freshly fetched default branches of locally available owned repositories; duplicate worktrees and automated lab snapshots excluded."
+  },
+  "projectStats": {
+    "generatedAt": "2026-11-04",
+    "method": "Default-branch commit counts; source lines count tracked code and tests, excluding dependencies and build output. CPA source is deploy/cpa in Fleet.",
+    "repositories": {
+      "fleet": {
+        "sourceLines": 77433,
+        "commits": 374,
+        "sourceFiles": 190,
+        "cpaSourceLines": 19203
+      },
+      "family-host": {
+        "sourceLines": 88277,
+        "commits": 456,
+        "sourceFiles": 117,
+        "cpaSourceLines": 0
+      },
+      "murmur-app": {
+        "sourceLines": 302611,
+        "commits": 1886,
+        "sourceFiles": 792,
+        "cpaSourceLines": 0
+      },
+      "agentos": {
+        "sourceLines": 138893,
+        "commits": 469,
+        "sourceFiles": 573,
+        "cpaSourceLines": 0
+      },
+      "agent-mesh": {
+        "sourceLines": 59331,
+        "commits": 213,
+        "sourceFiles": 230,
+        "cpaSourceLines": 0
+      },
+      "whoop-dashboard": {
+        "sourceLines": 102522,
+        "commits": 392,
+        "sourceFiles": 537,
+        "cpaSourceLines": 0
+      },
+      "ghosthands": {
+        "commits": 24,
+        "lastActivityAt": "2026-07-04T06:30:04Z",
+        "createdAt": "2026-06-12T01:56:45Z"
+      },
+      "hangar": {
+        "commits": 74,
+        "lastActivityAt": "2026-07-04T06:30:03Z",
+        "createdAt": "2026-04-17T04:01:18Z"
+      },
+      "usher": {
+        "commits": 63,
+        "lastActivityAt": "2026-07-04T06:30:02Z",
+        "createdAt": "2026-06-17T03:06:27Z"
+      },
+      "St-Basils-Rebuild": {
+        "commits": 350,
+        "method": "GitHub default-branch commit count"
+      },
+      "ssh-tui": {
+        "sourceLines": 1869,
+        "sourceFiles": 8
+      }
+    }
   },
   "murmur": {
-    "releases": 122,
-    "latestRelease": "v0.52.2",
-    "publishedAt": "2026-10-23T05:22:20Z"
+    "releases": 134,
+    "latestRelease": "v0.59.3",
+    "publishedAt": "2026-11-04T05:22:26Z"
   },
-  "personalSkills": 75,
+  "personalSkills": 22,
   "hookEvents": 5,
-  "burnGeneratedAt": "2026-10-28T22:15:42.203962-04:00"
+  "personalSkillsSource": "Collecting workstation, ~/.claude/skills/*/SKILL.md",
+  "burnGeneratedAt": "2026-11-04T06:09:15.203162Z"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-29T15:53:50Z",
+  "generated_at": "2026-11-04T06:06:47Z",
   "nodes": [
     {
       "name": "mac-mini",
@@ -44,11 +44,11 @@
     },
     {
       "name": "windows",
-      "online": true,
-      "reachable": true,
+      "online": false,
+      "reachable": false,
       "role": "Windows 11 Pro workstation / Ubuntu WSL2 workloads",
-      "load": "low",
-      "health": "healthy"
+      "load": "unknown",
+      "health": "unreachable"
     }
   ]
 }
