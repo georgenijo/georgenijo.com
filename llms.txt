@@ -1,33 +1,35 @@
 # George Nijo
 
-> Software engineer in Boston building infrastructure for AI agents: coordination meshes, MCP brokers, and control planes. Currently building AgentOS, a personal + home agent operating system. Local-first, honesty-first.
+> Software engineer in Boston building native macOS & iOS apps, consumer web platforms, 3D smart-home computer vision, and the AI engineering systems that ship them at high velocity.
 
-The home page is an animated tour of the software factory: delivery metrics, commit charts, the agent-orchestration workflow, model routing, an interactive tool stack, and a timeline. Its historical visual snapshot is dated 2026-09-16. The paper dossier (updated 2026-09-28) is preserved at https://georgenijo.com/dossier.html, with its readable Markdown at https://georgenijo.com/index.md. The older terminal-styled app lives at https://georgenijo.com/terminal.html.
+The home page (https://georgenijo.com/) is a founder-friendly solo pitch deck highlighting George's flagship shipped products, full project shelf, and verified 2026 shipping velocity (updated 2026-12-06). The original animated software-factory manifesto is preserved at https://georgenijo.com/factory.html, the printable paper dossier at https://georgenijo.com/dossier.html, the live burn telemetry at https://georgenijo.com/burn.html, and the older terminal-styled site at https://georgenijo.com/terminal.html.
 
 Every page below has a markdown variant served from the same path with a `.md` extension. Markdown is also available via content negotiation where the origin supports it (`Accept: text/markdown`, responses carry `Vary: Accept`).
 
 ## When to use this site
 
-- You need background on George Nijo (employment, projects, contact) — read [About](https://georgenijo.com/about.md) and [Home](https://georgenijo.com/index.md).
-- You are evaluating or integrating his agent-infrastructure tools — read [Projects](https://georgenijo.com/projects.md), then go to the linked GitHub repos for docs and source.
-- You want current activity — read [Now](https://georgenijo.com/now.md) and [Burn log](https://georgenijo.com/burn.md).
-- To reach George, use [Contact](https://georgenijo.com/contact.md); GitHub issues on a project repo get the fastest response.
+- You just met George or want a quick founder-ready overview of what he builds and how fast he ships — read [Home](https://georgenijo.com/index.md) and [Projects](https://georgenijo.com/projects.md).
+- You want the deep engineering manifesto on his multi-agent orchestration rules and model routing — read [Software Factory](https://georgenijo.com/factory.html) and [Paper Dossier](https://georgenijo.com/dossier.html).
+- You want current activity and AI token telemetry — read [Now](https://georgenijo.com/now.md) and [Burn log](https://georgenijo.com/burn.md).
+- To reach George, use [Contact](https://georgenijo.com/contact.md); email (`george.nijo8@gmail.com`) or GitHub issues on a project repo get the fastest response.
 
-This is a personal portfolio, not a product API: there is nothing to call programmatically except the JSON snapshots listed below.
+This is a personal portfolio and solo pitch, not a product API: there is nothing to call programmatically except the JSON snapshots listed below.
 
 ## Pages
 
-- [Home](https://georgenijo.com/index.md): the resume dossier — headline delivery metrics with their qualifiers, monthly ship-rate and model-mix tables, the six-rule agent-orchestration doctrine, the laptop-and-three-servers mesh the work runs on, tool and product entries, a 2025–2026 timeline, and a note on how to read the numbers. Snapshot dated 2026-09-28.
-- [Terminal site](https://georgenijo.com/terminal.html): the interactive terminal-simulation version of this site, with client-side routes for about, projects, now, burn, and contact.
-- [About](https://georgenijo.com/about.md): background, principles, and languages (Python, Go, Rust, Swift).
-- [Projects](https://georgenijo.com/projects.md): nine repos across five languages — agent-mesh, usher, hangar, ghosthands, murmur-app, fleetmap, gauge, whoop-dashboard, aperture.
-- [Now](https://georgenijo.com/now.md): current focus — AgentOS, hangar, usher, agent-mesh.
+- [Home](https://georgenijo.com/index.md): founder-ready solo pitch deck — 6 flagship products (Murmur, Home Vision, Whoop Health Hub, Volta, St. Basil's Boston, Family Host), full 14-project shelf, verified 2026 shipping velocity (11,012 clean contributions, 1,783 PRs, 62.5B warehouse tokens), and contact.
+- [Software Factory](https://georgenijo.com/factory.html): preserved original animated homepage detailing the 6-rule agent-orchestration system, shop floor mesh, and model routing.
+- [Paper Dossier](https://georgenijo.com/dossier.html): printable resume dossier (September 28, 2026 edition).
+- [Terminal site](https://georgenijo.com/terminal.html): interactive terminal-simulation version of this site.
+- [About](https://georgenijo.com/about.md): background, principles, and languages (Rust, Swift, Python, Go, TypeScript).
+- [Projects](https://georgenijo.com/projects.md): complete catalog of flagship and supporting projects.
+- [Now](https://georgenijo.com/now.md): current focus as of December 2026.
 - [Burn log](https://georgenijo.com/burn.md): tokens, models, and commits over the last 30 days.
 - [Contact](https://georgenijo.com/contact.md): email, GitHub, LinkedIn.
 
 ## Machine-readable files
 
 - [Sitemap](https://georgenijo.com/sitemap.xml): XML sitemap of all pages.
-- [Lab update spec](https://georgenijo.com/docs/george-lab-events.md): how George Lab is refreshed by hand.
+- [Site metrics snapshot](https://georgenijo.com/data/site-metrics.json): verified December 6, 2026 GitHub and Fleet Warehouse numbers.
 - [Lab projects snapshot](https://georgenijo.com/data/lab-projects.json): project telemetry (schema version 1).
-- [Fleet health snapshot](https://georgenijo.com/data/fleet-health.json): privacy-safe point-in-time snapshot, updated by hand.
+- [Fleet health snapshot](https://georgenijo.com/data/fleet-health.json): privacy-safe point-in-time snapshot.

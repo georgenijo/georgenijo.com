@@ -47,18 +47,18 @@ def test_homepage_has_static_nojs_content():
     main = re.search(r'<main\b[^>]*>(.*?)</main>', html, re.S)
     assert main, "homepage must have a main landmark"
     assert len(visible_text(main.group(1))) >= 3000
-    # Core prose, figures, workflow rules and exact tables survive without JS.
+    # Core pitch copy, flagship projects, verified figures, and archive links survive without JS.
     for fragment in [f"{METRICS['github']['contributions']:,}",
                      f"{METRICS['github']['pullRequestsOpened']:,}",
-                     "independent review", "paper dossier"]:
-        assert fragment in visible_text(html)
-    for table_id, rows in [("bars-table", len(METRICS["github"]["monthlyContributions"])),
-                           ("tokens-table", 5)]:
-        table = re.search(rf'<table id="{table_id}">(.*?)</table>', html, re.S)
-        assert table, f"missing static {table_id}"
-        assert table.group(1).count("<tr>") == rows + 1
+                     "Murmur", "Home Vision", "Whoop Health Hub", "Volta",
+                     "St. Basil's Boston", "Family Host", "Software Factory"]:
+        assert fragment in visible_text(html), f"missing fragment {fragment!r}"
+    table = re.search(r'<table class="metrics-table" id="velocity-table">(.*?)</table>', html, re.S)
+    assert table, "missing static velocity-table"
+    assert table.group(1).count("<tr>") == len(METRICS["github"]["monthlyContributions"]) + 1
     assert '<main id="main">' in html
     assert 'content="noindex"' not in html
+    assert (ROOT / "factory.html").is_file(), "archived factory.html backup must exist"
     assert (ROOT / "dossier.html").is_file()
 
 
@@ -70,18 +70,12 @@ def test_metric_snapshots_match_static_and_interactive_content():
     months = github["monthlyContributions"]
     assert sum(n for month, n in months if month.startswith("2026-")) == github["contributions"]
     assert github["rawContributions"] - github["automatedContributionsExcluded"] == github["contributions"]
-    chart = json.loads(re.search(r"var MONTHS = (\[.*?\]);", html).group(1))
+    chart = json.loads(re.search(r"var MONTHS = (\[.*?\]);", html, re.S).group(1))
     assert chart == months, "interactive chart must use the published source counts"
-    table = re.search(r'<table id="bars-table">(.*?)</table>', html, re.S).group(1)
+    table = re.search(r'<table class="metrics-table" id="velocity-table">(.*?)</table>', html, re.S).group(1)
     for month, n in months:
-        assert f"<td>{month}</td><td>{n:,}" in table
+        assert f"<td>{month}" in table and f"<td>{n:,}</td>" in table
         assert f"| {month} | {n:,}" in markdown
-    token_table = re.search(r'<table id="tokens-table">(.*?)</table>', html, re.S).group(1)
-    chart_models = json.loads(re.search(r"var T = (\[.*?\]);", html).group(1))
-    assert [row[1] for row in chart_models] == [model["tokens"] for model in burn["byModelTop"]]
-    for model in burn["byModelTop"]:
-        assert f"{model['tokens']:,}" in token_table
-        assert f"{model['tokens']:,}" in markdown
     fallback = json.loads(re.search(r"const INLINE_FALLBACK = (.*?);\n", (ROOT / "burn.html").read_text()).group(1))
     assert fallback == burn, "offline fallback must carry the same refreshed snapshot"
     assert json.loads((ROOT / "ssh-tui/burn.json").read_text()) == burn
@@ -89,7 +83,11 @@ def test_metric_snapshots_match_static_and_interactive_content():
     dates = [date.fromisoformat(day["date"]) for day in burn["last30"]]
     assert len(dates) == 30
     assert all(b - a == timedelta(days=1) for a, b in zip(dates, dates[1:]))
-    assert "GitHub contributions" in html and "retained logs" in html
+    assert "Clean GitHub contributions" in html and "ClickHouse" in html
+    # Archived factory.html preserves the previous landing page with canonical URL.
+    factory_html = (ROOT / "factory.html").read_text()
+    assert '<link rel="canonical" href="https://georgenijo.com/factory.html">' in factory_html
+    assert 'href="/"' in factory_html
 
 
 def test_robots_txt_allowlists_agent_user_agents():
@@ -215,7 +213,7 @@ def test_pages_workflow_deploys_agent_files():
     copies = [line.strip().split() for line in workflow.splitlines()
               if line.strip().startswith("cp ")]
     published = {item for line in copies for item in line[1:-1] if item != "-R"}
-    expected = {"index.html", "dossier.html", "terminal.html", "robots.txt",
+    expected = {"index.html", "factory.html", "dossier.html", "terminal.html", "robots.txt",
                 "llms.txt", "sitemap.xml", "lab-health.js", "data", "docs",
                 "about", "contact", "privacy", "index.md", "about.md",
                 "projects.md", "now.md", "contact.md", "burn.md"}

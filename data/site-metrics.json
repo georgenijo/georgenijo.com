@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-04T06:00:00Z",
-  "source": "github-contribution-calendar, git-history, fleet-ccusage",
+  "generatedAt": "2026-12-06T16:00:00Z",
+  "source": "github-contribution-calendar, git-history, fleet-warehouse",
   "github": {
-    "rawContributions": 21247,
+    "rawContributions": 24106,
     "automatedContributionsExcluded": 13094,
-    "contributions": 8153,
-    "pullRequestsOpened": 1290,
-    "repositoriesWithCommits": 20,
-    "ownedRepositories": 87,
+    "contributions": 11012,
+    "pullRequestsOpened": 1783,
+    "repositoriesWithCommits": 22,
+    "ownedRepositories": 94,
     "monthlyContributions": [
       [
         "2025-01",
@@ -100,7 +100,11 @@
       ],
       [
         "2026-11",
-        202
+        2690
+      ],
+      [
+        "2026-12",
+        371
       ]
     ],
     "automatedByMonth": {
@@ -113,14 +117,14 @@
     "siteHistoryHead": "afcf863c3e6829c95f98fd6458a9dbf4262744dd",
     "rateComparison": {
       "from": "2026-02",
-      "through": "2026-10",
-      "completedMonths": 9,
-      "contributions": 7917,
-      "monthlyAverage": 879.6666666666666,
+      "through": "2026-11",
+      "completedMonths": 10,
+      "contributions": 10607,
+      "monthlyAverage": 1060.7,
       "baselineContributions": 129,
       "baselineMonths": 12,
-      "ratio": 81.82945736434108,
-      "method": "Completed months only; partial November is excluded from the rate comparison."
+      "ratio": 98.66976744186047,
+      "method": "Completed months only; partial December is excluded from the rate comparison."
     }
   },
   "linesChanged": {
@@ -133,12 +137,12 @@
     "method": "Author-matched (George or georgenijo, case-insensitive) non-merge commits on freshly fetched default branches of locally available owned repositories; duplicate worktrees and automated lab snapshots excluded."
   },
   "projectStats": {
-    "generatedAt": "2026-11-04",
+    "generatedAt": "2026-12-06",
     "method": "Default-branch commit counts; source lines count tracked code and tests, excluding dependencies and build output. CPA source is deploy/cpa in Fleet.",
     "repositories": {
       "fleet": {
         "sourceLines": 77433,
-        "commits": 374,
+        "commits": 490,
         "sourceFiles": 190,
         "cpaSourceLines": 19203
       },
@@ -150,7 +154,7 @@
       },
       "murmur-app": {
         "sourceLines": 302611,
-        "commits": 1886,
+        "commits": 3003,
         "sourceFiles": 792,
         "cpaSourceLines": 0
       },
@@ -168,7 +172,7 @@
       },
       "whoop-dashboard": {
         "sourceLines": 102522,
-        "commits": 392,
+        "commits": 562,
         "sourceFiles": 537,
         "cpaSourceLines": 0
       },
@@ -194,16 +198,83 @@
       "ssh-tui": {
         "sourceLines": 1869,
         "sourceFiles": 8
+      },
+      "home-vision": {
+        "commits": 426
+      },
+      "volta": {
+        "commits": 86
+      },
+      "fleet-warehouse": {
+        "commits": 25
       }
     }
   },
   "murmur": {
-    "releases": 134,
-    "latestRelease": "v0.59.3",
-    "publishedAt": "2026-11-04T05:22:26Z"
+    "releases": 168,
+    "latestRelease": "v0.71.0",
+    "publishedAt": "2026-12-06T05:51:43Z",
+    "commits": 3003
   },
   "personalSkills": 22,
   "hookEvents": 5,
   "personalSkillsSource": "Collecting workstation, ~/.claude/skills/*/SKILL.md",
-  "burnGeneratedAt": "2026-11-04T06:09:15.203162Z"
+  "burnGeneratedAt": "2026-11-04T06:09:15.203162Z",
+  "fleetWarehouse": {
+    "generatedAt": "2026-12-06T16:00:00Z",
+    "totalCalls": 449838,
+    "totalTokens": 62463936369,
+    "distinctSessions": 11196,
+    "distinctNodes": 5,
+    "orchestrationThreads": 4904,
+    "subagents": 4072,
+    "linkedPullRequests": 2317,
+    "topProjectsByTokens": [
+      {
+        "project": "murmur-app",
+        "billions": 16.84,
+        "sessions": 1331
+      },
+      {
+        "project": "fleet",
+        "billions": 4.08,
+        "sessions": 474
+      },
+      {
+        "project": "family-host",
+        "billions": 3.01,
+        "sessions": 120
+      },
+      {
+        "project": "whoop-dashboard",
+        "billions": 1.68,
+        "sessions": 148
+      },
+      {
+        "project": "agentos",
+        "billions": 1.21,
+        "sessions": 187
+      },
+      {
+        "project": "home-vision",
+        "billions": 1.16,
+        "sessions": 187
+      },
+      {
+        "project": "volta",
+        "billions": 1.01,
+        "sessions": 179
+      },
+      {
+        "project": "agent-mesh",
+        "billions": 0.5,
+        "sessions": 25
+      },
+      {
+        "project": "St-Basils-Rebuild",
+        "billions": 0.48,
+        "sessions": 37
+      }
+    ]
+  }
 }

@@ -55,7 +55,7 @@ jobs:
           mkdir -p _site
           # Explicit allowlist: only these files are published. Everything the
           # site links to (index.html, llms.txt, sitemap.xml) must appear here.
-          cp index.html dossier.html terminal.html 404.html og.png CNAME concept-5-ssh.html lab-health.js _site/
+          cp index.html factory.html dossier.html terminal.html 404.html og.png CNAME concept-5-ssh.html lab-health.js _site/
           cp burn.html burn.json llms.txt robots.txt sitemap.xml _site/
           cp index.md about.md projects.md now.md contact.md burn.md _site/
           cp -R data docs about contact privacy _site/

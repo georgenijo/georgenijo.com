@@ -1,12 +1,15 @@
 # Now
 
-Updated July 2026. Heads-down on AgentOS — one control plane for the agents that run my code, my inbox, and eventually the house.
+Updated December 2026. Shipping fast across native apps, home sensor fusion, and AI telemetry:
 
-- hangar — scheduling + budgets for long-lived agents
-- usher — auth story for brokered MCP servers
-- agent-mesh — keeping parallel agents out of each other's files
+- **Murmur** — offline macOS voice dictation (`v0.71.0`, 168 releases and counting)
+- **Home Vision** — live 3D apartment presence map fusing pose cameras, mmWave radar, Wi-Fi sensing, and an iOS TestFlight check-in app
+- **Whoop Health Hub & Finance Dashboard** — daily personal analytics with native iOS & read-only Plaid sync
+- **Fleet Warehouse** — ClickHouse analytics over 62.5B+ AI tokens and 4,072 orchestrated subagents across a 5-machine mesh
 
 ## Where to look next
 
-- [Burn log](/burn.md) — tokens · models · commits, 30-day line and ship notes
+- [Home pitch](/index.md)
+- [Software Factory deep-dive](/factory.html)
+- [Burn log](/burn.md)
 - [Projects](/projects.md)
