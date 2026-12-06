@@ -450,6 +450,7 @@ footer.site-footer{
   box-shadow:0 30px 80px rgba(0,0,0,.28);
 }
 .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.modal-title:focus{outline:none}
 .modal-title{font-weight:400;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.04;letter-spacing:-.022em;margin-top:10px}
 .modal-close{width:36px;height:36px;display:grid;place-items:center;flex:none;color:var(--muted);margin:-6px -8px 0 0}
 .modal-close:hover{color:var(--ink)}
@@ -1299,7 +1300,7 @@ footer.site-footer{
     <div class="modal-head">
       <div>
         <span class="label" id="modal-badge"></span>
-        <h3 class="modal-title" id="modal-title"></h3>
+        <h3 class="modal-title" id="modal-title" tabindex="-1"></h3>
       </div>
       <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1587,6 +1588,7 @@ footer.site-footer{
     var nextKey = PROJECT_KEYS[(idx + delta + PROJECT_KEYS.length) % PROJECT_KEYS.length];
     renderModal(nextKey);
     if (modalSheet) modalSheet.scrollTop = 0;
+    if (modalTitle) modalTitle.focus({preventScroll: true});
   }
 
   document.querySelectorAll('[data-open-project]').forEach(function(el) {
