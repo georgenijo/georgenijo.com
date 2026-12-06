@@ -77,6 +77,7 @@
   --bar-quiet:#948a7c;
   --accent:#b23a1e;
   --plate-edge:transparent;
+  --plate:#1e1a16;
   --nav-bg:rgba(250,247,242,.92);
   --scrim:rgba(27,24,21,.5);
   --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
@@ -96,6 +97,7 @@ html[data-theme="dark"]{
   --bar-quiet:#6b645a;
   --accent:#e88163;
   --plate-edge:rgba(236,230,218,.14);
+  --plate:#1c1915;
   --nav-bg:rgba(20,18,16,.92);
   --scrim:rgba(0,0,0,.66);
 }
@@ -249,9 +251,18 @@ section.hero{padding-top:clamp(48px,8vw,112px)}
 .project-body{grid-area:body;display:flex;flex-direction:column}
 .project-visual{
   grid-area:plate;align-self:start;aspect-ratio:16/9;overflow:hidden;
-  box-shadow:0 0 0 1px var(--plate-edge);
+  background:var(--plate);box-shadow:0 0 0 1px var(--plate-edge);
+  /* Every plate is the same duotone: warm cream on warm black, one accent. */
+  --pv-ink:#efe7da;--pv-mute:#a59a8b;--pv-hair:rgba(239,231,218,.2);
+  --pv-fill:rgba(239,231,218,.035);--pv-acc:#e8674b;--pv-deep:#120f0c;
 }
 .project-visual svg{width:100%;height:100%}
+.project-visual text{font-family:var(--sans)}
+.project-visual .pv-serif,.project-visual .pv-serif text{font-family:var(--serif)}
+.pv-ink{fill:var(--pv-ink)}.pv-mute{fill:var(--pv-mute)}.pv-acc{fill:var(--pv-acc)}
+.pv-fill{fill:var(--pv-fill)}.pv-deep{fill:var(--pv-deep)}.pv-hairfill{fill:var(--pv-hair)}
+.pv-s-ink{stroke:var(--pv-ink)}.pv-s-mute{stroke:var(--pv-mute)}
+.pv-s-hair{stroke:var(--pv-hair)}.pv-s-acc{stroke:var(--pv-acc)}
 .project-no{
   font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--muted);
   display:block;margin-bottom:14px;
@@ -260,7 +271,7 @@ section.hero{padding-top:clamp(48px,8vw,112px)}
   font-weight:400;font-size:clamp(2rem,3.3vw,2.75rem);line-height:1.04;letter-spacing:-.022em;
   margin-bottom:12px;text-wrap:balance;
 }
-.project-kind{margin-bottom:22px}
+.project-kind{font-family:var(--sans);font-size:.86rem;line-height:1.5;color:var(--muted);margin-bottom:22px}
 .project-hook{font-size:1.25rem;line-height:1.38;color:var(--ink);margin-bottom:12px;text-wrap:pretty}
 .project-desc{font-size:1.03rem;line-height:1.6;color:var(--ink-2);margin-bottom:22px;text-wrap:pretty}
 .facts{
@@ -291,18 +302,19 @@ section.hero{padding-top:clamp(48px,8vw,112px)}
 .filter-btn:hover{color:var(--ink)}
 .filter-btn.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
 .shelf-card{
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--gutter);
   align-items:baseline;padding:20px 0 21px;border-bottom:1px solid var(--rule);
 }
 .shelf-card[hidden]{display:none}
 .shelf-name{
-  grid-column:1 / span 3;font-weight:400;font-size:1.4rem;line-height:1.2;letter-spacing:-.012em;
+  grid-column:1 / span 3;grid-row:1 / span 2;font-weight:400;font-size:1.4rem;line-height:1.2;letter-spacing:-.012em;
 }
-.shelf-desc{grid-column:4 / span 5;font-size:1rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
-.shelf-lang{grid-column:9 / span 2;font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5}
+.shelf-desc{grid-column:4 / span 5;grid-row:1 / span 2;font-size:1rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.shelf-lang{grid-column:10 / span 3;grid-row:1;font-family:var(--sans);font-size:.84rem;color:var(--ink-2);line-height:1.5}
 .shelf-foot{
-  grid-column:11 / span 2;font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5;
-  display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;
+  grid-column:10 / span 3;grid-row:2;align-self:start;margin-top:2px;
+  font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
 }
 .shelf-link{
   color:var(--ink);font-weight:500;
@@ -311,12 +323,12 @@ section.hero{padding-top:clamp(48px,8vw,112px)}
 }
 .shelf-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
 @media (max-width:900px){
-  .shelf-card{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:18px 0}
-  .shelf-name{grid-column:1}
+  .shelf-card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;column-gap:16px;row-gap:6px;padding:18px 0}
+  .shelf-name{grid-column:1;grid-row:1}
   .shelf-lang{grid-column:2;grid-row:1;text-align:right}
-  .shelf-desc{grid-column:1 / -1}
+  .shelf-desc{grid-column:1 / -1;grid-row:2}
   .shelf-foot{
-    grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:baseline;
+    grid-column:1 / -1;grid-row:3;flex-direction:row;justify-content:space-between;align-items:baseline;
     text-align:left;gap:12px;margin-top:2px;
   }
 }
@@ -394,7 +406,8 @@ table.metrics-table td:last-child,table.metrics-table th:last-child{text-align:r
 .cap h3{font-weight:400;font-size:1.7rem;line-height:1.12;letter-spacing:-.016em;margin-bottom:12px;text-wrap:balance}
 .cap p{font-size:1rem;line-height:1.6;color:var(--ink-2);margin-bottom:18px;text-wrap:pretty}
 .cap-tags{font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--muted)}
-.cap-tags{display:flex;flex-wrap:wrap;gap:2px 1.75em}
+.cap-tags li{display:inline;white-space:nowrap}
+.cap-tags li:not(:last-child)::after{content:"\00a0\00b7"}
 @media (max-width:900px){.cap{grid-column:1 / -1}}
 
 /* ── Contact ───────────────────────────────────────────────────── */
@@ -528,7 +541,7 @@ footer.site-footer{
       <div class="grid">
         <p class="hero-lede">
           Hi, I'm <strong>George Nijo</strong>. If we just met and you're wondering what I actually do:
-          I design and ship complete products across <strong>macOS, iOS, web, smart-home hardware, and cloud infrastructure</strong> — using my own AI-assisted engineering workflow so one builder can execute like a full team.
+          I design and ship complete products across macOS, iOS, web, smart-home hardware, and cloud infrastructure — using my own AI-assisted engineering workflow so one builder can execute like a full team.
         </p>
         <div class="hero-cta">
           <a class="link" href="#featured">Explore what I've built ↓</a>
@@ -584,40 +597,28 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">01</span>
             <h3>Murmur</h3>
-            <p class="label project-kind">macOS app · Open source · v0.71.0 · Dec 2026</p>
+            <p class="project-kind">macOS app · Open source · v0.71.0 · Dec 2026</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Murmur macOS floating dictation pill with live waveform">
-              <defs>
-                <linearGradient id="g-murmur" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#191410"/>
-                  <stop offset="100%" stop-color="#2c2119"/>
-                </linearGradient>
-              </defs>
-              <rect width="640" height="360" fill="url(#g-murmur)"/>
-              <!-- Mock macOS editor window -->
-              <rect x="64" y="48" width="512" height="226" rx="14" fill="#231d18" stroke="#3c3128"/>
-              <circle cx="88" cy="70" r="5" fill="#e8674b"/>
-              <circle cx="106" cy="70" r="5" fill="#e9b872"/>
-              <circle cx="124" cy="70" r="5" fill="#4ade80"/>
-              <text x="150" y="74" fill="#9e9282" font-family="monospace" font-size="12">Notes — Draft</text>
-              <text x="92" y="122" fill="#f3ece1" font-family="Georgia,serif" font-size="22">“Let's ship the release tonight and</text>
-              <text x="92" y="154" fill="#f3ece1" font-family="Georgia,serif" font-size="22">walk founders through the live build.”</text>
-              <rect x="92" y="176" width="180" height="10" rx="5" fill="#3a3028"/>
-              <rect x="92" y="198" width="260" height="10" rx="5" fill="#312821"/>
-              <!-- Floating Murmur pill -->
-              <rect x="170" y="246" width="300" height="68" rx="34" fill="#110e0c" stroke="#e8674b" stroke-width="1.6"/>
-              <circle cx="208" cy="280" r="10" fill="#e8674b"/>
-              <g fill="#f3ece1">
-                <rect class="wave-bar" x="234" y="268" width="5" height="24" rx="2.5"/>
-                <rect class="wave-bar" x="247" y="260" width="5" height="40" rx="2.5"/>
-                <rect class="wave-bar" x="260" y="265" width="5" height="30" rx="2.5"/>
-                <rect class="wave-bar" x="273" y="256" width="5" height="48" rx="2.5"/>
-                <rect class="wave-bar" x="286" y="264" width="5" height="32" rx="2.5"/>
-                <rect class="wave-bar" x="299" y="270" width="5" height="20" rx="2.5"/>
+              <rect class="pv-fill pv-s-hair" x="72" y="52" width="496" height="212" rx="12"/>
+              <line class="pv-s-hair" x1="72" y1="88" x2="568" y2="88"/>
+              <g class="pv-s-mute" fill="none"><circle cx="96" cy="70" r="5"/><circle cx="114" cy="70" r="5"/><circle cx="132" cy="70" r="5"/></g>
+              <text class="pv-mute" x="320" y="74" font-size="12" text-anchor="middle">Notes — Draft</text>
+              <text class="pv-ink pv-serif" x="104" y="140" font-size="23">“Let's ship the release tonight and</text>
+              <text class="pv-ink pv-serif" x="104" y="172" font-size="23">walk founders through the live build.”</text>
+              <rect class="pv-deep pv-s-hair" x="190" y="234" width="260" height="60" rx="30"/>
+              <circle class="pv-acc" cx="222" cy="264" r="8"/>
+              <g class="pv-ink">
+                <rect class="wave-bar" x="244" y="254" width="4" height="20" rx="2"/>
+                <rect class="wave-bar" x="253" y="247" width="4" height="34" rx="2"/>
+                <rect class="wave-bar" x="262" y="251" width="4" height="26" rx="2"/>
+                <rect class="wave-bar" x="271" y="244" width="4" height="40" rx="2"/>
+                <rect class="wave-bar" x="280" y="250" width="4" height="28" rx="2"/>
+                <rect class="wave-bar" x="289" y="256" width="4" height="16" rx="2"/>
               </g>
-              <text x="326" y="276" fill="#f3ece1" font-family="monospace" font-size="12" font-weight="600">Hold ⌥ · Local</text>
-              <text x="326" y="294" fill="#9e9282" font-family="monospace" font-size="11">Metal GPU · 0 cloud</text>
+              <text class="pv-ink" x="320" y="260" font-size="13" font-weight="500">Hold ⌥ · Local</text>
+              <text class="pv-mute" x="320" y="278" font-size="11">Metal GPU · 0 cloud</text>
             </svg>
           </div>
           <div class="project-body">
@@ -641,39 +642,37 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">02</span>
             <h3>Home Vision</h3>
-            <p class="label project-kind">Hardware + AI · Running 24/7 · 3D web + iOS TestFlight</p>
+            <p class="project-kind">Hardware + AI · Running 24/7 · 3D web + iOS TestFlight</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Home Vision live 3D apartment presence map with sensor fusion">
-              <rect width="640" height="360" fill="#101722"/>
-              <!-- Grid floor -->
-              <g stroke="#1c2a3d" stroke-width="1">
-                <line x1="0" y1="80" x2="640" y2="80"/>
-                <line x1="0" y1="160" x2="640" y2="160"/>
-                <line x1="0" y1="240" x2="640" y2="240"/>
-                <line x1="160" y1="0" x2="160" y2="360"/>
-                <line x1="320" y1="0" x2="320" y2="360"/>
-                <line x1="480" y1="0" x2="480" y2="360"/>
+              <g class="pv-s-hair" fill="none">
+                <polyline points="100,180 100,160 320,50 540,160 540,180"/>
+                <line x1="320" y1="50" x2="320" y2="70"/>
               </g>
-              <!-- 3D Isometric Apartment -->
-              <polygon points="105,215 310,98 530,210 325,322" fill="#182334" stroke="#3c5b82" stroke-width="2"/>
-              <line x1="210" y1="155" x2="425" y2="265" stroke="#2f496a" stroke-width="1.5"/>
-              <line x1="310" y1="98" x2="325" y2="322" stroke="#2f496a" stroke-dasharray="5 5"/>
-              <!-- Radar cone -->
-              <path d="M310,98 L442,226 A130,72 0 0,1 268,258 Z" fill="rgba(94,162,247,.16)"/>
-              <!-- Presence dot -->
-              <circle cx="352" cy="212" r="32" fill="rgba(74,222,128,.16)"/>
-              <circle cx="352" cy="212" r="14" fill="rgba(74,222,128,.35)"/>
-              <circle cx="352" cy="212" r="6" fill="#4ade80"/>
-              <!-- Labels -->
-              <rect x="28" y="24" width="214" height="36" rx="10" fill="#162131" stroke="#2d4462"/>
-              <circle cx="48" cy="42" r="4.5" fill="#4ade80"/>
-              <text x="62" y="46" fill="#e2ecf8" font-family="monospace" font-size="12">DESK · CONFIDENCE 98%</text>
-              <rect x="436" y="24" width="176" height="92" rx="12" fill="#162131" stroke="#2d4462"/>
-              <text x="452" y="48" fill="#8cb4e4" font-family="monospace" font-size="11">SENSOR FUSION</text>
-              <text x="452" y="70" fill="#d5e2f2" font-family="monospace" font-size="11">• 2× Pose Cameras</text>
-              <text x="452" y="88" fill="#d5e2f2" font-family="monospace" font-size="11">• LD2410 mmWave</text>
-              <text x="452" y="106" fill="#d5e2f2" font-family="monospace" font-size="11">• ESP32 Wi-Fi + iOS</text>
+              <polygon class="pv-fill pv-s-ink" stroke-width="1.5" points="320,70 540,180 320,290 100,180"/>
+              <g class="pv-s-ink" fill="none">
+                <line x1="210" y1="125" x2="430" y2="235"/>
+                <line x1="430" y1="125" x2="375" y2="152.5"/>
+              </g>
+              <polygon class="pv-acc" opacity=".16" points="536,180 392,150 404,224"/>
+              <circle class="pv-s-acc" fill="none" cx="440" cy="182" r="16" opacity=".7"/>
+              <circle class="pv-acc" cx="440" cy="182" r="5"/>
+              <g class="pv-ink">
+                <rect x="152.5" y="150" width="5" height="5"/>
+                <rect x="372.5" y="95" width="5" height="5"/>
+                <rect x="229.5" y="243.5" width="5" height="5"/>
+                <rect x="534.5" y="177.5" width="5" height="5"/>
+              </g>
+              <g class="pv-mute" font-size="11">
+                <text x="148" y="128" text-anchor="end">Camera</text>
+                <text x="384" y="70">Camera</text>
+                <text x="552" y="184">mmWave</text>
+                <text x="222" y="270" text-anchor="end">ESP32 Wi-Fi</text>
+              </g>
+              <polyline class="pv-s-mute" fill="none" points="446,188 482,252 604,252"/>
+              <text class="pv-ink" x="486" y="244" font-size="12">Desk · 98% confidence</text>
+              <text class="pv-mute" x="486" y="270" font-size="11">6 sensor streams fused</text>
             </svg>
           </div>
           <div class="project-body">
@@ -697,29 +696,24 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">03</span>
             <h3>Whoop Health Hub + AI Coach</h3>
-            <p class="label project-kind">Web + native iOS · Open source · Multi-tenant</p>
+            <p class="project-kind">Web + native iOS · Open source · Multi-tenant</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Whoop Health Hub recovery ring, trend chart, and AI coach workout card">
-              <rect width="640" height="360" fill="#101613"/>
-              <!-- Left card: Recovery -->
-              <rect x="40" y="42" width="230" height="276" rx="18" fill="#17201b" stroke="#293a31"/>
-              <text x="64" y="76" fill="#89a896" font-family="monospace" font-size="12">RECOVERY · TODAY</text>
-              <circle cx="155" cy="176" r="64" fill="none" stroke="#24332a" stroke-width="14"/>
-              <circle cx="155" cy="176" r="64" fill="none" stroke="#4ade80" stroke-width="14" stroke-dasharray="345 402" stroke-linecap="round" transform="rotate(-90 155 176)"/>
-              <text x="155" y="185" fill="#f3ece1" font-family="sans-serif" font-weight="700" font-size="34" text-anchor="middle">86%</text>
-              <text x="155" y="276" fill="#9fb5a8" font-family="monospace" font-size="12" text-anchor="middle">HRV 94ms · Sleep 8h 12m</text>
-              <!-- Right top: Trend sparkline -->
-              <rect x="292" y="42" width="308" height="128" rx="18" fill="#17201b" stroke="#293a31"/>
-              <text x="316" y="72" fill="#89a896" font-family="monospace" font-size="11">30-DAY STRAIN &amp; HEALTHKIT</text>
-              <polyline points="316,136 356,120 396,126 436,102 476,110 516,88 576,94" fill="none" stroke="#5ea2f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="516" cy="88" r="5" fill="#5ea2f7"/>
-              <!-- Right bottom: AI Coach -->
-              <rect x="292" y="190" width="308" height="128" rx="18" fill="#1b2620" stroke="#365444"/>
-              <text x="316" y="220" fill="#4ade80" font-family="monospace" font-size="11">AI COACH · WORKOUT PLAN</text>
-              <text x="316" y="250" fill="#f3ece1" font-family="sans-serif" font-weight="600" font-size="16">Green recovery — push threshold</text>
-              <text x="316" y="274" fill="#a8bfb2" font-family="sans-serif" font-size="13">4×8m Tempo Run · Synced to iOS &amp; Web</text>
-              <rect x="316" y="290" width="124" height="12" rx="6" fill="#2c4437"/>
+              <circle class="pv-s-hair" fill="none" cx="150" cy="168" r="66" stroke-width="10"/>
+              <circle class="pv-s-ink" fill="none" cx="150" cy="168" r="66" stroke-width="10" stroke-dasharray="357 415" transform="rotate(-90 150 168)"/>
+              <text class="pv-ink pv-serif" x="150" y="176" font-size="40" text-anchor="middle">86%</text>
+              <text class="pv-mute" x="150" y="198" font-size="11" text-anchor="middle">Recovery today</text>
+              <text class="pv-mute" x="150" y="272" font-size="11" text-anchor="middle">HRV 94 ms · Sleep 8h 12m</text>
+              <line class="pv-s-hair" x1="290" y1="56" x2="290" y2="304"/>
+              <text class="pv-mute" x="320" y="68" font-size="11">30-day strain &amp; HealthKit</text>
+              <line class="pv-s-hair" x1="320" y1="158" x2="600" y2="158"/>
+              <polyline class="pv-s-ink" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="320,146 366,128 412,134 458,108 504,116 550,92 598,100"/>
+              <circle class="pv-acc" cx="550" cy="92" r="4.5"/>
+              <line class="pv-s-hair" x1="320" y1="186" x2="600" y2="186"/>
+              <text class="pv-mute" x="320" y="214" font-size="11">AI coach · workout plan</text>
+              <text class="pv-ink pv-serif" x="320" y="246" font-size="18">Green recovery — push threshold.</text>
+              <text class="pv-mute" x="320" y="270" font-size="12">4×8m tempo run · synced to iOS &amp; web</text>
             </svg>
           </div>
           <div class="project-body">
@@ -743,33 +737,37 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">04</span>
             <h3>Volta</h3>
-            <p class="label project-kind">iOS app + widgets · Open source · TestFlight CI</p>
+            <p class="project-kind">iOS app + widgets · Open source · TestFlight CI</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Volta iOS Tesla analytics app and home screen widgets">
-              <rect width="640" height="360" fill="#13121c"/>
-              <!-- Phone shell -->
-              <rect x="76" y="34" width="212" height="292" rx="28" fill="#1c1a2a" stroke="#3c3759" stroke-width="2"/>
-              <rect x="148" y="48" width="68" height="10" rx="5" fill="#100f18"/>
-              <text x="102" y="92" fill="#9a91c4" font-family="monospace" font-size="11">VOLTA · iOS</text>
-              <text x="102" y="138" fill="#f3ece1" font-family="sans-serif" font-weight="700" font-size="42">82%</text>
-              <text x="102" y="162" fill="#5ea2f7" font-family="sans-serif" font-size="14" font-weight="600">268 mi · Ready to drive</text>
-              <rect x="102" y="180" width="160" height="12" rx="6" fill="#2b2740"/>
-              <rect x="102" y="180" width="131" height="12" rx="6" fill="#5ea2f7"/>
-              <rect x="102" y="212" width="74" height="74" rx="14" fill="#252238"/>
-              <text x="114" y="242" fill="#9a91c4" font-family="monospace" font-size="10">EFFICIENCY</text>
-              <text x="114" y="268" fill="#f3ece1" font-family="sans-serif" font-weight="700" font-size="18">242 Wh</text>
-              <rect x="188" y="212" width="74" height="74" rx="14" fill="#252238"/>
-              <text x="198" y="242" fill="#9a91c4" font-family="monospace" font-size="10">HEALTH</text>
-              <text x="198" y="268" fill="#4ade80" font-family="sans-serif" font-weight="700" font-size="18">96.4%</text>
-              <!-- Right side widget stack -->
-              <rect x="326" y="54" width="246" height="114" rx="18" fill="#1c1a2a" stroke="#353150"/>
-              <text x="350" y="84" fill="#9a91c4" font-family="monospace" font-size="11">LAST DRIVE · 18.4 MI</text>
-              <path d="M350,136 C390,94 430,148 470,112 C500,86 526,118 548,104" fill="none" stroke="#e8674b" stroke-width="3" stroke-linecap="round"/>
-              <rect x="326" y="188" width="246" height="114" rx="18" fill="#1c1a2a" stroke="#353150"/>
-              <text x="350" y="220" fill="#4ade80" font-family="monospace" font-size="11">PRIVACY-FIRST BACKEND</text>
-              <text x="350" y="248" fill="#f3ece1" font-family="sans-serif" font-size="14" font-weight="600">Self-hosted TeslaMate + Bun</text>
-              <text x="350" y="272" fill="#9a91c4" font-family="sans-serif" font-size="12.5">Zero third-party location tracking</text>
+              <rect class="pv-fill pv-s-hair" stroke-width="1.5" x="88" y="28" width="184" height="304" rx="32"/>
+              <rect class="pv-deep" x="154" y="42" width="52" height="13" rx="6.5"/>
+              <text class="pv-mute" x="110" y="88" font-size="11">Volta</text>
+              <text class="pv-ink pv-serif" x="108" y="136" font-size="46">82%</text>
+              <text class="pv-mute" x="110" y="158" font-size="11">268 mi · ready to drive</text>
+              <rect class="pv-hairfill" x="110" y="172" width="140" height="6" rx="3"/>
+              <rect class="pv-ink" x="110" y="172" width="115" height="6" rx="3"/>
+              <g class="pv-s-hair"><line x1="110" y1="202" x2="250" y2="202"/><line x1="110" y1="238" x2="250" y2="238"/><line x1="110" y1="274" x2="250" y2="274"/></g>
+              <text class="pv-mute" x="110" y="225" font-size="11">Efficiency</text>
+              <text class="pv-ink" x="250" y="225" font-size="13" text-anchor="end">242 Wh</text>
+              <text class="pv-mute" x="110" y="261" font-size="11">Battery health</text>
+              <text class="pv-ink" x="250" y="261" font-size="13" text-anchor="end">96.4%</text>
+              <rect class="pv-mute" x="150" y="314" width="60" height="4" rx="2" opacity=".6"/>
+              <text class="pv-mute" x="320" y="64" font-size="11">Last drive · 18.4 mi</text>
+              <g class="pv-s-hair" fill="none">
+                <line x1="320" y1="110" x2="600" y2="96"/>
+                <line x1="320" y1="170" x2="600" y2="150"/>
+                <line x1="320" y1="236" x2="600" y2="214"/>
+                <line x1="384" y1="82" x2="370" y2="258"/>
+                <line x1="472" y1="82" x2="464" y2="258"/>
+                <line x1="558" y1="82" x2="554" y2="258"/>
+              </g>
+              <path class="pv-s-acc" fill="none" stroke-width="2.5" stroke-linecap="round" d="M340,230 C382,226 370,178 412,168 S470,152 490,122 S548,98 580,92"/>
+              <circle class="pv-deep pv-s-ink" stroke-width="1.5" cx="340" cy="230" r="4.5"/>
+              <circle class="pv-acc" cx="580" cy="92" r="5"/>
+              <text class="pv-ink" x="320" y="296" font-size="14">Self-hosted TeslaMate + Bun</text>
+              <text class="pv-mute" x="320" y="316" font-size="11.5">Zero third-party location tracking</text>
             </svg>
           </div>
           <div class="project-body">
@@ -793,35 +791,28 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">05</span>
             <h3>St. Basil's Boston</h3>
-            <p class="label project-kind">Live in production · Real organization</p>
+            <p class="project-kind">Live in production · Real organization</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="St. Basil's Boston live production website and member portal">
-              <rect width="640" height="360" fill="#f2ebe0"/>
-              <!-- Browser frame -->
-              <rect x="44" y="34" width="552" height="292" rx="14" fill="#ffffff" stroke="#d8cec0" stroke-width="1.5"/>
-              <rect x="44" y="34" width="552" height="38" rx="14" fill="#f7f3ec"/>
-              <circle cx="68" cy="53" r="4.5" fill="#d0c4b4"/>
-              <circle cx="84" cy="53" r="4.5" fill="#d0c4b4"/>
-              <circle cx="100" cy="53" r="4.5" fill="#d0c4b4"/>
-              <rect x="190" y="42" width="260" height="22" rx="11" fill="#ffffff" stroke="#e2d9cb"/>
-              <text x="320" y="57" fill="#5c5347" font-family="monospace" font-size="11" text-anchor="middle">stbasilsboston.org</text>
-              <!-- Page content -->
-              <text x="76" y="114" fill="#c84324" font-family="monospace" font-size="11">NEWTON, MA · LIVE PRODUCTION</text>
-              <text x="76" y="152" fill="#17130f" font-family="Georgia,serif" font-size="30">St. Basil's Boston</text>
-              <text x="76" y="178" fill="#5c5347" font-family="sans-serif" font-size="13.5">Public site · Events &amp; RSVP · Member Portal · Admin CMS</text>
-              <rect x="76" y="204" width="148" height="88" rx="12" fill="#faf7f2" stroke="#e5ddd0"/>
-              <text x="92" y="232" fill="#17130f" font-family="sans-serif" font-weight="700" font-size="13">Events &amp; ICS</text>
-              <text x="92" y="254" fill="#6d6357" font-family="sans-serif" font-size="11.5">Recurring calendar</text>
-              <text x="92" y="272" fill="#6d6357" font-family="sans-serif" font-size="11.5">&amp; RSVP flows</text>
-              <rect x="242" y="204" width="148" height="88" rx="12" fill="#faf7f2" stroke="#e5ddd0"/>
-              <text x="258" y="232" fill="#17130f" font-family="sans-serif" font-weight="700" font-size="13">Member Portal</text>
-              <text x="258" y="254" fill="#6d6357" font-family="sans-serif" font-size="11.5">Supabase Auth,</text>
-              <text x="258" y="272" fill="#6d6357" font-family="sans-serif" font-size="11.5">families &amp; dues</text>
-              <rect x="408" y="204" width="148" height="88" rx="12" fill="#faf7f2" stroke="#e5ddd0"/>
-              <text x="424" y="232" fill="#17130f" font-family="sans-serif" font-weight="700" font-size="13">Admin + CMS</text>
-              <text x="424" y="254" fill="#6d6357" font-family="sans-serif" font-size="11.5">Sanity Studio &amp;</text>
-              <text x="424" y="272" fill="#6d6357" font-family="sans-serif" font-size="11.5">email broadcasts</text>
+              <rect class="pv-fill pv-s-hair" x="44" y="36" width="552" height="280" rx="12"/>
+              <line class="pv-s-hair" x1="44" y1="72" x2="596" y2="72"/>
+              <g class="pv-s-mute" fill="none"><circle cx="68" cy="54" r="4.5"/><circle cx="84" cy="54" r="4.5"/><circle cx="100" cy="54" r="4.5"/></g>
+              <text class="pv-mute" x="320" y="58" font-size="11.5" text-anchor="middle">stbasilsboston.org</text>
+              <text class="pv-acc" x="80" y="110" font-size="11">Newton, MA · live production</text>
+              <text class="pv-ink pv-serif" x="80" y="148" font-size="32">St. Basil's Boston</text>
+              <text class="pv-mute" x="80" y="174" font-size="13">Public site · Events &amp; RSVP · Member portal · Admin CMS</text>
+              <g class="pv-s-ink"><line x1="80" y1="208" x2="226" y2="208"/><line x1="250" y1="208" x2="396" y2="208"/><line x1="420" y1="208" x2="566" y2="208"/></g>
+              <g class="pv-ink" font-size="13" font-weight="600">
+                <text x="80" y="234">Events &amp; ICS</text>
+                <text x="250" y="234">Member portal</text>
+                <text x="420" y="234">Admin + CMS</text>
+              </g>
+              <g class="pv-mute" font-size="11.5">
+                <text x="80" y="256">Recurring calendar</text><text x="80" y="274">&amp; RSVP flows</text>
+                <text x="250" y="256">Supabase Auth,</text><text x="250" y="274">families &amp; dues</text>
+                <text x="420" y="256">Sanity Studio &amp;</text><text x="420" y="274">email broadcasts</text>
+              </g>
             </svg>
           </div>
           <div class="project-body">
@@ -845,38 +836,31 @@ footer.site-footer{
           <div class="project-head">
             <span class="project-no num">06</span>
             <h3>Family Host</h3>
-            <p class="label project-kind">Self-hosted platform · ~88k lines</p>
+            <p class="project-kind">Self-hosted platform · ~88k lines</p>
           </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Family Host private PaaS deployment pipeline with managed Postgres">
-              <rect width="640" height="360" fill="#161412"/>
-              <text x="46" y="54" fill="#9e9282" font-family="monospace" font-size="12">FAMILY HOST · PRIVATE PAAS</text>
-              <!-- Pipeline boxes -->
-              <rect x="46" y="84" width="150" height="90" rx="14" fill="#211d19" stroke="#3b332c"/>
-              <text x="64" y="114" fill="#e8674b" font-family="monospace" font-size="11">01 · GIT PUSH</text>
-              <text x="64" y="140" fill="#f3ece1" font-family="sans-serif" font-weight="600" font-size="14">Repo / Docker</text>
-              <text x="64" y="160" fill="#9e9282" font-family="monospace" font-size="10.5">GitHub OAuth</text>
-
-              <line x1="196" y1="129" x2="244" y2="129" stroke="#e8674b" stroke-width="2"/>
-
-              <rect x="244" y="84" width="150" height="90" rx="14" fill="#211d19" stroke="#3b332c"/>
-              <text x="262" y="114" fill="#5ea2f7" font-family="monospace" font-size="11">02 · ISOLATE</text>
-              <text x="262" y="140" fill="#f3ece1" font-family="sans-serif" font-weight="600" font-size="14">Container + DB</text>
-              <text x="262" y="160" fill="#9e9282" font-family="monospace" font-size="10.5">Managed Postgres</text>
-
-              <line x1="394" y1="129" x2="442" y2="129" stroke="#4ade80" stroke-width="2"/>
-
-              <rect x="442" y="84" width="152" height="90" rx="14" fill="#1c2720" stroke="#365943"/>
-              <text x="460" y="114" fill="#4ade80" font-family="monospace" font-size="11">03 · LIVE HTTPS</text>
-              <text x="460" y="140" fill="#f3ece1" font-family="sans-serif" font-weight="600" font-size="14">Subdomain Live</text>
-              <text x="460" y="160" fill="#9cc2a9" font-family="monospace" font-size="10.5">Rollback ready</text>
-
-              <!-- Bottom status card -->
-              <rect x="46" y="206" width="548" height="106" rx="14" fill="#1d1916" stroke="#312a24"/>
-              <circle cx="72" cy="236" r="5" fill="#4ade80"/>
-              <text x="88" y="240" fill="#f3ece1" font-family="monospace" font-size="12">app.family.georgenijo.com · 200 OK · TLS active</text>
-              <text x="68" y="270" fill="#9e9282" font-family="monospace" font-size="11.5">• Persistent browser coding workspaces   • Nightly pg_dump restore verification</text>
-              <text x="68" y="292" fill="#9e9282" font-family="monospace" font-size="11.5">• Zero external runtime dependencies     • Deploy locks &amp; synthetic checks</text>
+              <text class="pv-mute" x="46" y="52" font-size="11">Family Host · private PaaS</text>
+              <line class="pv-s-hair" x1="46" y1="88" x2="592" y2="88"/>
+              <polyline class="pv-s-hair" fill="none" points="584,83 592,88 584,93"/>
+              <circle class="pv-deep pv-s-ink" stroke-width="1.5" cx="50" cy="88" r="4.5"/>
+              <circle class="pv-deep pv-s-ink" stroke-width="1.5" cx="240" cy="88" r="4.5"/>
+              <circle class="pv-acc" cx="430" cy="88" r="5"/>
+              <g class="pv-mute" font-size="11"><text x="46" y="122">01</text><text x="236" y="122">02</text><text x="426" y="122">03</text></g>
+              <g class="pv-ink pv-serif" font-size="22"><text x="46" y="150">Git push</text><text x="236" y="150">Isolate</text><text x="426" y="150">Live HTTPS</text></g>
+              <g class="pv-mute" font-size="11.5">
+                <text x="46" y="172">Repo / Docker · GitHub OAuth</text>
+                <text x="236" y="172">Container + managed Postgres</text>
+                <text x="426" y="172">Subdomain · rollback ready</text>
+              </g>
+              <line class="pv-s-hair" x1="46" y1="204" x2="594" y2="204"/>
+              <text x="46" y="236" font-size="13"><tspan class="pv-ink">app.family.georgenijo.com</tspan><tspan class="pv-mute" dx="12">200 OK · TLS active</tspan></text>
+              <g class="pv-mute" font-size="11.5">
+                <text x="46" y="268">— Persistent browser coding workspaces</text>
+                <text x="46" y="290">— Zero external runtime dependencies</text>
+                <text x="330" y="268">— Nightly pg_dump restore verification</text>
+                <text x="330" y="290">— Deploy locks &amp; synthetic checks</text>
+              </g>
             </svg>
           </div>
           <div class="project-body">
@@ -1079,7 +1063,7 @@ footer.site-footer{
           <div class="chart-header">
             <h3 class="chart-title">Clean GitHub contributions per month</h3>
             <div class="chart-readout num" id="chart-readout" aria-live="polite">
-              Peak: <strong>2026-11 · 2,690</strong>
+              Peak: <strong>Nov 2026 · 2,690</strong>
             </div>
           </div>
           <p class="chart-sub">Jan 2025 – Dec 2026 · automated bot commits excluded · Dec 2026 partial (6 days)</p>
@@ -1460,6 +1444,8 @@ footer.site-footer{
   /* ── Velocity Bar Chart ────────────────────────────────────────── */
   var barsHost = document.getElementById('velocity-bars');
   var readout = document.getElementById('chart-readout');
+  var MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function monthLabel(m) { var p = m.split('-'); return MONTH_ABBR[parseInt(p[1], 10) - 1] + ' ' + p[0]; }
   if (barsHost) {
     var maxVal = Math.max.apply(null, MONTHS.map(function(m){ return m[1]; }));
     MONTHS.forEach(function(item) {
@@ -1471,7 +1457,7 @@ footer.site-footer{
         (month.indexOf('2026-') === 0 ? ' y26' : '') +
         (month === '2026-11' ? ' peak selected' : '') +
         (month === '2026-12' ? ' partial' : '');
-      btn.setAttribute('aria-label', month + ': ' + count.toLocaleString('en-US') + ' clean contributions');
+      btn.setAttribute('aria-label', monthLabel(month) + ': ' + count.toLocaleString('en-US') + ' clean contributions');
       var fill = document.createElement('span');
       fill.className = 'bar-fill';
       fill.style.height = pct.toFixed(1) + '%';
@@ -1483,7 +1469,7 @@ footer.site-footer{
         btn.classList.add('selected');
         if (readout) {
           var suffix = month === '2026-12' ? ' (6 days)' : '';
-          readout.innerHTML = month + ': <strong>' + count.toLocaleString('en-US') + '</strong>' + suffix;
+          readout.innerHTML = monthLabel(month) + ': <strong>' + count.toLocaleString('en-US') + '</strong>' + suffix;
         }
       }
       btn.addEventListener('mouseenter', selectBar);
