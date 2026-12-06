@@ -1580,11 +1580,13 @@ footer.site-footer{
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
+  var modalSheet = modal ? modal.querySelector('.modal-sheet') : null;
   function stepModal(delta) {
     if (!currentKey) return;
     var idx = PROJECT_KEYS.indexOf(currentKey);
     var nextKey = PROJECT_KEYS[(idx + delta + PROJECT_KEYS.length) % PROJECT_KEYS.length];
     renderModal(nextKey);
+    if (modalSheet) modalSheet.scrollTop = 0;
   }
 
   document.querySelectorAll('[data-open-project]').forEach(function(el) {
@@ -1641,6 +1643,9 @@ footer.site-footer{
     var offset = window.scrollY + window.innerHeight * 0.35;
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].offsetTop <= offset) activeId = sections[i].id;
+    }
+    if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      activeId = sections[sections.length - 1].id;
     }
     navLinks.forEach(function(a) {
       a.classList.toggle('active', a.getAttribute('data-nav') === activeId);
