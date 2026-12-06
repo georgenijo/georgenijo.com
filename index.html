@@ -54,8 +54,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet"></noscript>
 <script>
 (function(){
   try {
@@ -69,620 +69,419 @@
 <style>
 :root{
   --bg:#faf7f2;
-  --bg-soft:#f3ede3;
-  --surface:#ffffff;
-  --surface-2:#f7f2ea;
-  --ink:#17130f;
-  --ink-2:#443d35;
-  --muted:#6d6357;
-  --line:#e5ddd0;
-  --line-strong:#d4c8b6;
-  --accent:#c84324;
-  --accent-soft:rgba(200,67,36,.1);
-  --accent-hover:#a83318;
-  --blue:#2563eb;
-  --blue-soft:rgba(37,99,235,.1);
-  --green:#15803d;
-  --green-soft:rgba(21,128,61,.11);
-  --amber:#b45309;
-  --shadow-sm:0 1px 2px rgba(23,19,15,.04),0 4px 14px rgba(23,19,15,.04);
-  --shadow-md:0 2px 6px rgba(23,19,15,.05),0 18px 40px rgba(23,19,15,.08);
-  --shadow-lg:0 24px 70px rgba(23,19,15,.18);
-  --nav-bg:rgba(250,247,242,.86);
-  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-  --radius:18px;
-  --radius-sm:12px;
-  --wrap:1160px;
+  --ink:#1b1815;
+  --ink-2:#3f3a33;
+  --muted:#6a6359;
+  --rule:rgba(27,24,21,.16);
+  --rule-strong:#1b1815;
+  --bar-quiet:#948a7c;
+  --accent:#b23a1e;
+  --plate-edge:transparent;
+  --nav-bg:rgba(250,247,242,.92);
+  --scrim:rgba(27,24,21,.5);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --gutter:32px;
+  --wrap:1240px;
+  --pad:clamp(20px,5vw,56px);
 }
-
+@media (max-width:520px){:root{--gutter:16px}}
 html[data-theme="dark"]{
-  --bg:#0f0c0a;
-  --bg-soft:#171310;
-  --surface:#1c1713;
-  --surface-2:#241e19;
-  --ink:#f3ece1;
-  --ink-2:#cfc4b4;
-  --muted:#9e9282;
-  --line:#2e2620;
-  --line-strong:#43382f;
-  --accent:#e8674b;
-  --accent-soft:rgba(232,103,75,.14);
-  --accent-hover:#f2846c;
-  --blue:#5ea2f7;
-  --blue-soft:rgba(94,162,247,.14);
-  --green:#4ade80;
-  --green-soft:rgba(74,222,128,.13);
-  --amber:#f2bd6b;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.25);
-  --shadow-md:0 4px 12px rgba(0,0,0,.3),0 22px 48px rgba(0,0,0,.42);
-  --shadow-lg:0 28px 80px rgba(0,0,0,.65);
-  --nav-bg:rgba(15,12,10,.84);
+  --bg:#141210;
+  --ink:#ece6da;
+  --ink-2:#c9c2b4;
+  --muted:#979083;
+  --rule:rgba(236,230,218,.15);
+  --rule-strong:rgba(236,230,218,.5);
+  --bar-quiet:#6b645a;
+  --accent:#e88163;
+  --plate-edge:rgba(236,230,218,.14);
+  --nav-bg:rgba(20,18,16,.92);
+  --scrim:rgba(0,0,0,.66);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:61px}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden;
-  transition:background-color .25s ease,color .25s ease;
 }
-::selection{background:var(--accent-soft);color:var(--ink)}
+::selection{background:var(--ink);color:var(--bg)}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
 
 .skip-link{
   position:absolute;left:-9999px;top:12px;z-index:200;
-  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;
-  font-size:.875rem;font-weight:600;
+  background:var(--ink);color:var(--bg);padding:10px 16px;
+  font-family:var(--sans);font-size:.875rem;font-weight:600;
 }
 .skip-link:focus{left:16px}
-
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.mono{font-family:var(--mono)}
-.num{font-variant-numeric:tabular-nums lining-nums}
 .sr-only{
   position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
 }
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:tabular-nums lining-nums}
 
-/* ── Top Progress & Navigation ─────────────────────────────────── */
-.progress-bar{
-  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;
-  background:linear-gradient(90deg,var(--accent),var(--blue));
-  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+/* One label treatment: small tracked caps, set in the grid. */
+.label{
+  font-family:var(--sans);font-size:.72rem;font-weight:500;line-height:1.5;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
 }
+/* One link treatment: a hairline underline. */
+.link{
+  font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--ink);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+  text-decoration-color:var(--rule-strong);
+  transition:color .15s ease,text-decoration-color .15s ease;
+}
+.link:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.quiet{font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+
+.grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+}
+
+/* ── Masthead ──────────────────────────────────────────────────── */
 header.site-nav{
-  position:sticky;top:0;z-index:90;
-  background:var(--nav-bg);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:90;background:var(--nav-bg);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
 }
 .nav-inner{
-  max-width:var(--wrap);margin:0 auto;padding:13px clamp(18px,4vw,40px);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:60px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
-.brand{
-  display:inline-flex;align-items:center;gap:10px;
-  font-weight:600;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;
-}
-.brand-mark{
-  width:28px;height:28px;border-radius:8px;
-  background:var(--ink);color:var(--bg);
-  display:grid;place-items:center;
-  font-family:var(--display);font-style:italic;font-size:1.15rem;line-height:1;
-}
-.nav-links{
-  display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;
-}
+.brand{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{
-  font-size:.875rem;font-weight:500;color:var(--muted);
-  padding:7px 12px;border-radius:99px;transition:color .18s,background .18s;
+  font-family:var(--sans);font-size:.85rem;color:var(--muted);
+  padding:6px 0;border-bottom:1px solid transparent;transition:color .15s ease;
 }
-.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg-soft)}
-.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:20px}
 .icon-btn{
-  width:38px;height:38px;border-radius:99px;border:1px solid var(--line);
-  background:var(--surface);display:grid;place-items:center;color:var(--ink-2);
-  transition:border-color .18s,background .18s,transform .18s;
+  width:36px;height:36px;display:grid;place-items:center;color:var(--muted);
+  transition:color .15s ease;
 }
-.icon-btn:hover{border-color:var(--line-strong);background:var(--bg-soft)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 20px;border-radius:99px;font-size:.92rem;font-weight:600;
-  letter-spacing:-.01em;transition:all .18s ease;white-space:nowrap;
+.icon-btn:hover{color:var(--ink)}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* ── Sections ──────────────────────────────────────────────────── */
+main section{padding:clamp(56px,8vw,112px) 0 0}
+main section:last-of-type{padding-bottom:clamp(64px,9vw,128px)}
+.sec-head{
+  border-top:1px solid var(--rule-strong);padding-top:18px;
+  margin-bottom:clamp(36px,5vw,64px);row-gap:14px;
 }
-.btn-sm{padding:8px 15px;font-size:.84rem}
-.btn-primary{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-sm)}
-.btn-primary:hover{background:var(--accent);color:#fff;transform:translateY(-1px)}
-.btn-secondary{
-  background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
+.sec-head .label{grid-column:1 / span 3;padding-top:.55em}
+.sec-head h2{
+  grid-column:4 / span 9;
+  font-weight:400;font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.1;letter-spacing:-.018em;
+  text-wrap:balance;
 }
-.btn-secondary:hover{border-color:var(--ink);background:var(--bg-soft);transform:translateY(-1px)}
-.btn-ghost{color:var(--ink-2);padding:9px 14px}
-.btn-ghost:hover{color:var(--ink);background:var(--bg-soft)}
-@media (max-width:860px){
-  .nav-links{display:none}
+.sec-head .sec-sub{
+  grid-column:4 / span 6;color:var(--ink-2);font-size:1.125rem;line-height:1.55;
+  margin-top:4px;text-wrap:pretty;
+}
+@media (max-width:900px){
+  .sec-head .label,.sec-head h2,.sec-head .sec-sub{grid-column:1 / -1}
+  .sec-head .label{padding-top:0}
 }
 
-/* ── Slide Indicator Rail (Desktop) ────────────────────────────── */
-.deck-rail{
-  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;
-  display:flex;flex-direction:column;gap:10px;
-}
-.deck-rail a{
-  width:10px;height:10px;border-radius:99px;background:var(--line-strong);
-  transition:all .2s ease;position:relative;display:block;
-}
-.deck-rail a:hover,.deck-rail a.active{background:var(--accent);height:24px}
-.deck-rail a span{
-  position:absolute;right:18px;top:50%;transform:translateY(-50%);
-  background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:500;
-  padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;
-  transition:opacity .15s ease;
-}
-.deck-rail a:hover span{opacity:1}
-@media (max-width:1280px){.deck-rail{display:none}}
-
-/* ── Section Framing ───────────────────────────────────────────── */
-section.slide{
-  padding:clamp(56px,8vw,104px) 0;
-  border-bottom:1px solid var(--line);
-  position:relative;
-}
-section.slide:last-of-type{border-bottom:0}
-.slide-eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:.73rem;font-weight:500;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-  margin-bottom:16px;
-}
-.slide-num{
-  color:var(--accent);font-weight:600;
-}
-.slide-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px);
-}
-.slide-title{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.02em;
-  margin:0;max-width:16ch;
-}
-.slide-title em{font-style:italic;color:var(--accent)}
-.slide-sub{
-  margin:0;max-width:48ch;color:var(--ink-2);font-size:1.02rem;line-height:1.65;
-}
-
-/* ── Slide 01: Hero ────────────────────────────────────────────── */
-section.hero{
-  padding:clamp(42px,6vw,78px) 0 clamp(48px,6vw,76px);
-  background:
-    radial-gradient(60% 55% at 88% 12%,var(--accent-soft),transparent 70%),
-    radial-gradient(50% 45% at 8% 85%,var(--blue-soft),transparent 70%);
-}
-.hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:clamp(28px,4.5vw,56px);align-items:center;
-}
-@media (max-width:940px){.hero-grid{grid-template-columns:1fr}}
-.status-pill{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:6px 14px;border-radius:99px;
-  background:var(--surface);border:1px solid var(--line);
-  font-size:.8rem;font-weight:500;color:var(--ink-2);
-  box-shadow:var(--shadow-sm);margin-bottom:22px;
-}
-.live-dot{
-  width:8px;height:8px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 0 4px var(--green-soft);flex:none;
-}
+/* ── Opening ───────────────────────────────────────────────────── */
+section.hero{padding-top:clamp(48px,8vw,112px)}
 .hero h1{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(3.1rem,6.8vw,5.4rem);line-height:.96;letter-spacing:-.03em;
-  margin:0 0 22px;max-width:12ch;
+  font-weight:400;font-size:clamp(2.4rem,6.1vw,4.9rem);line-height:1.02;letter-spacing:-.022em;
+  max-width:13em;margin:22px 0 clamp(32px,4.5vw,56px);text-wrap:balance;
 }
-.hero h1 em{font-style:italic;color:var(--accent)}
 .hero-lede{
-  font-size:clamp(1.04rem,1.6vw,1.18rem);color:var(--ink-2);
-  max-width:54ch;margin:0 0 28px;line-height:1.65;
+  grid-column:1 / span 7;font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.5;
+  color:var(--ink-2);text-wrap:pretty;
 }
-.hero-lede strong{color:var(--ink);font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
-.hero-links{
-  display:flex;flex-wrap:wrap;align-items:center;gap:16px;
-  font-size:.86rem;color:var(--muted);
-}
+.hero-lede strong{font-weight:400;color:var(--ink)}
+.hero-cta{grid-column:1 / span 7;display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+.hero-links{grid-column:9 / span 4;grid-row:1 / span 2;align-self:start}
+.hero-links li{border-top:1px solid var(--rule)}
+.hero-links li:last-child{border-bottom:1px solid var(--rule)}
 .hero-links a{
-  display:inline-flex;align-items:center;gap:6px;
-  border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s,border-color .15s;
+  display:flex;justify-content:space-between;gap:12px;padding:11px 0;
+  font-family:var(--sans);font-size:.9rem;color:var(--ink);transition:color .15s ease;
 }
-.hero-links a:hover{color:var(--ink);border-color:var(--accent)}
+.hero-links a span{color:var(--muted);transition:color .15s ease}
+.hero-links a:hover,.hero-links a:hover span{color:var(--accent)}
+@media (max-width:900px){
+  .hero-lede,.hero-cta,.hero-links{grid-column:1 / -1;grid-row:auto}
+  .hero-links{margin-top:36px}
+}
 
-/* Hero Visual Product Bento */
-.hero-bento{
-  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+.figures{
+  margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--rule-strong);
+  row-gap:28px;padding-top:20px;
 }
-.mini-tile{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:14px;text-align:left;box-shadow:var(--shadow-sm);
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-  display:flex;flex-direction:column;gap:10px;
+.figure-item{grid-column:span 3}
+.figure-val{
+  display:block;font-size:clamp(2.5rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.025em;
+  font-weight:400;margin-bottom:12px;
 }
-.mini-tile:hover{
-  transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-md);
-}
-.mini-vis{
-  border-radius:10px;overflow:hidden;background:var(--bg-soft);
-  border:1px solid var(--line);aspect-ratio:16/10;display:grid;place-items:center;
-}
-.mini-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mini-title{font-weight:600;font-size:.9rem;color:var(--ink)}
-.mini-tag{
-  font-family:var(--mono);font-size:.66rem;color:var(--muted);
-  background:var(--bg-soft);padding:2px 7px;border-radius:99px;
-}
-.mini-desc{font-size:.78rem;color:var(--muted);line-height:1.4;margin:0}
+.figure-label{display:block;font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--ink)}
+.figure-note{display:block;font-family:var(--sans);font-size:.82rem;color:var(--muted);margin-top:3px;line-height:1.45}
+@media (max-width:900px){.figure-item{grid-column:span 6}}
 
-/* Proof Strip */
-.proof-strip{
-  margin-top:clamp(34px,5vw,52px);
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-@media (max-width:820px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:440px){.proof-strip{grid-template-columns:1fr}}
-.proof-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:18px 20px;box-shadow:var(--shadow-sm);
-}
-.proof-val{
-  font-family:var(--display);font-size:clamp(2.1rem,3.6vw,2.85rem);
-  line-height:1;letter-spacing:-.02em;color:var(--ink);display:block;margin-bottom:6px;
-}
-.proof-val em{font-style:normal;color:var(--accent);font-size:.72em}
-.proof-label{font-size:.86rem;font-weight:600;color:var(--ink);display:block}
-.proof-note{font-size:.78rem;color:var(--muted);display:block;margin-top:2px}
-
-/* ── Slide 02: Flagship Cards ──────────────────────────────────── */
-.flagship-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-}
-@media (max-width:860px){.flagship-grid{grid-template-columns:1fr}}
+/* ── Selected work: a numbered index with plates ───────────────── */
 .project-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow-sm);
-  display:flex;flex-direction:column;
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"head head head head head plate plate plate plate plate plate plate" "body body body body body plate plate plate plate plate plate plate";
+  border-top:1px solid var(--rule);padding:clamp(28px,3.6vw,44px) 0 clamp(36px,4.6vw,60px);
 }
-.project-card:hover{
-  transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong);
-}
+.project-card:first-child{border-top:0;padding-top:0}
+.project-card:last-child{padding-bottom:0}
+.project-head{grid-area:head}
+.project-body{grid-area:body;display:flex;flex-direction:column}
 .project-visual{
-  position:relative;aspect-ratio:16/9;overflow:hidden;
-  background:var(--bg-soft);border-bottom:1px solid var(--line);
+  grid-area:plate;align-self:start;aspect-ratio:16/9;overflow:hidden;
+  box-shadow:0 0 0 1px var(--plate-edge);
 }
 .project-visual svg{width:100%;height:100%}
-.project-body{
-  padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;
+.project-no{
+  font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--muted);
+  display:block;margin-bottom:14px;
 }
-.project-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  flex-wrap:wrap;margin-bottom:10px;
-}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:.7rem;font-weight:500;
-  padding:4px 10px;border-radius:99px;
-  background:var(--bg-soft);color:var(--ink-2);border:1px solid var(--line);
-}
-.pill-live{background:var(--green-soft);color:var(--green);border-color:transparent}
-.pill-accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .project-card h3{
-  font-family:var(--display);font-weight:400;font-size:1.85rem;
-  line-height:1.08;margin:0 0 6px;letter-spacing:-.015em;
+  font-weight:400;font-size:clamp(2rem,3.3vw,2.75rem);line-height:1.04;letter-spacing:-.022em;
+  margin-bottom:12px;text-wrap:balance;
 }
-.project-hook{
-  font-size:.97rem;font-weight:600;color:var(--ink);margin:0 0 8px;line-height:1.4;
+.project-kind{margin-bottom:22px}
+.project-hook{font-size:1.25rem;line-height:1.38;color:var(--ink);margin-bottom:12px;text-wrap:pretty}
+.project-desc{font-size:1.03rem;line-height:1.6;color:var(--ink-2);margin-bottom:22px;text-wrap:pretty}
+.facts{
+  font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--muted);
+  border-top:1px solid var(--rule);padding-top:12px;margin-top:auto;
 }
-.project-desc{
-  font-size:.92rem;color:var(--ink-2);margin:0 0 18px;line-height:1.6;flex:1;
+.facts{display:flex;flex-wrap:wrap;gap:2px 1.75em}
+.project-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;margin-top:18px}
+@media (max-width:900px){
+  .project-card{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+    grid-template-areas:"head" "plate" "body";
+  }
+  .project-kind{margin-bottom:18px}
+  .project-visual{margin-bottom:22px}
 }
-.project-stats{
-  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;
-}
-.stat-chip{
-  font-family:var(--mono);font-size:.72rem;color:var(--muted);
-  background:var(--surface-2);padding:4px 9px;border-radius:7px;
-  border:1px solid var(--line);
-}
-.project-actions{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap;
-}
-.deep-dive-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.88rem;font-weight:600;color:var(--accent);
-  padding:4px 0;transition:gap .15s ease;
-}
-.deep-dive-btn:hover{gap:9px;color:var(--accent-hover)}
-.ext-link{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:.84rem;font-weight:500;color:var(--muted);
-  padding:5px 10px;border-radius:8px;background:var(--bg-soft);
-  transition:color .15s,background .15s;
-}
-.ext-link:hover{color:var(--ink);background:var(--line)}
 
-/* ── Slide 03: Full Project Shelf ──────────────────────────────── */
+/* ── Index of everything else ──────────────────────────────────── */
 .filter-bar{
-  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;
+  display:flex;flex-wrap:wrap;gap:6px 28px;padding-bottom:14px;
+  border-bottom:1px solid var(--rule-strong);
 }
 .filter-btn{
-  padding:8px 16px;border-radius:99px;font-size:.86rem;font-weight:500;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
-  transition:all .16s ease;
+  font-family:var(--sans);font-size:.88rem;color:var(--muted);padding:4px 0;
+  border-bottom:1px solid transparent;transition:color .15s ease;
 }
-.filter-btn:hover{border-color:var(--line-strong);color:var(--ink)}
-.filter-btn.active{
-  background:var(--ink);color:var(--bg);border-color:var(--ink);
-}
-.shelf-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
-}
-@media (max-width:960px){.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.shelf-grid{grid-template-columns:1fr}}
+.filter-btn .count{font-size:.74rem;margin-left:.35em;font-variant-numeric:tabular-nums}
+.filter-btn:hover{color:var(--ink)}
+.filter-btn.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
 .shelf-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
-  padding:20px;display:flex;flex-direction:column;gap:8px;
-  box-shadow:var(--shadow-sm);transition:transform .18s,border-color .18s;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+  align-items:baseline;padding:20px 0 21px;border-bottom:1px solid var(--rule);
 }
-.shelf-card:hover{transform:translateY(-2px);border-color:var(--line-strong)}
 .shelf-card[hidden]{display:none}
-.shelf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.shelf-name{font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-.01em}
-.shelf-lang{
-  font-family:var(--mono);font-size:.69rem;color:var(--muted);
-  background:var(--bg-soft);padding:3px 8px;border-radius:6px;white-space:nowrap;
+.shelf-name{
+  grid-column:1 / span 3;font-weight:400;font-size:1.4rem;line-height:1.2;letter-spacing:-.012em;
 }
-.shelf-desc{font-size:.89rem;color:var(--ink-2);margin:0;line-height:1.55;flex:1}
+.shelf-desc{grid-column:4 / span 5;font-size:1rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.shelf-lang{grid-column:9 / span 2;font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5}
 .shelf-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-top:10px;margin-top:4px;border-top:1px solid var(--line);
-  font-size:.79rem;color:var(--muted);
+  grid-column:11 / span 2;font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5;
+  display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;
 }
-.shelf-link{color:var(--accent);font-weight:600}
-.shelf-link:hover{text-decoration:underline}
+.shelf-link{
+  color:var(--ink);font-weight:500;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+  text-decoration-color:var(--rule-strong);transition:color .15s ease,text-decoration-color .15s ease;
+}
+.shelf-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
+@media (max-width:900px){
+  .shelf-card{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:18px 0}
+  .shelf-name{grid-column:1}
+  .shelf-lang{grid-column:2;grid-row:1;text-align:right}
+  .shelf-desc{grid-column:1 / -1}
+  .shelf-foot{
+    grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:baseline;
+    text-align:left;gap:12px;margin-top:2px;
+  }
+}
 
-/* ── Slide 04: How I Ship (Velocity + AI) ──────────────────────── */
-.velocity-grid{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:24px;align-items:stretch;
-}
-@media (max-width:920px){.velocity-grid{grid-template-columns:1fr}}
-.panel{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
-}
+/* ── How I ship: a figure, three notes ─────────────────────────── */
+.velocity-figure{grid-column:1 / span 8}
 .chart-header{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  flex-wrap:wrap;margin-bottom:20px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;
+  margin-bottom:8px;
 }
-.chart-title{font-weight:700;font-size:1.05rem;margin:0 0 4px}
-.chart-sub{font-size:.85rem;color:var(--muted);margin:0}
-.chart-readout{
-  font-family:var(--mono);font-size:.78rem;
-  background:var(--bg-soft);border:1px solid var(--line);
-  padding:7px 12px;border-radius:10px;color:var(--ink);
-  min-width:190px;text-align:right;
-}
-.chart-readout strong{color:var(--accent)}
+.chart-title{font-weight:400;font-size:1.4rem;line-height:1.2;letter-spacing:-.012em}
+.chart-readout{font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.chart-readout strong{font-weight:600;color:var(--ink)}
+.chart-sub{font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.5}
 .bars-wrap{
-  display:grid;grid-template-columns:repeat(24,minmax(0,1fr));
-  gap:4px;align-items:end;height:210px;padding:12px 2px 6px;
-  border-bottom:1px solid var(--line);margin-bottom:10px;
+  display:grid;grid-template-columns:repeat(24,minmax(0,1fr));column-gap:clamp(2px,.5vw,6px);
+  align-items:end;height:clamp(180px,24vw,260px);margin-top:28px;
+  border-bottom:1px solid var(--rule-strong);
 }
-.bar-col{
-  height:100%;display:flex;flex-direction:column;justify-content:flex-end;
-  position:relative;cursor:pointer;padding:0;
-}
-.bar-fill{
-  width:100%;border-radius:4px 4px 1px 1px;min-height:3px;
-  background:var(--line-strong);transition:background .15s,transform .15s;
-}
-.bar-col.y26 .bar-fill{background:var(--accent)}
-.bar-col.peak .bar-fill{background:linear-gradient(180deg,var(--accent),#ef8354)}
+.bars-wrap:empty,.bars-wrap:empty + .chart-axis{display:none}
+.bar-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.bar-fill{display:block;width:100%;min-height:2px;background:var(--bar-quiet);transition:background-color .12s ease}
+.bar-col.y26 .bar-fill{background:var(--ink)}
 .bar-col.partial .bar-fill{
-  background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 4px,var(--accent-soft) 4px,var(--accent-soft) 8px);
+  background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);
 }
-.bar-col:hover .bar-fill,.bar-col:focus-visible .bar-fill,.bar-col.selected .bar-fill{
-  transform:scaleY(1.04);transform-origin:bottom;filter:brightness(1.1);
+.bar-col.selected .bar-fill{background:var(--accent)}
+.bar-col.partial.selected .bar-fill{
+  background:repeating-linear-gradient(135deg,var(--accent) 0 2px,transparent 2px 5px);
 }
 .chart-axis{
-  display:flex;justify-content:space-between;
-  font-family:var(--mono);font-size:.7rem;color:var(--muted);
-  margin-bottom:16px;
+  display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2px,.5vw,6px);
+  font-family:var(--sans);font-size:.78rem;color:var(--muted);padding-top:8px;
 }
-.warehouse-strip{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  padding-top:14px;border-top:1px solid var(--line);margin-top:auto;
-}
-@media (max-width:520px){.warehouse-strip{grid-template-columns:1fr}}
-.wh-stat{
-  background:var(--bg-soft);border-radius:10px;padding:11px 13px;
-}
-.wh-stat b{
-  display:block;font-family:var(--mono);font-size:1.05rem;color:var(--ink);
-}
-.wh-stat span{font-size:.76rem;color:var(--muted)}
-
-.principles-stack{display:flex;flex-direction:column;gap:14px}
-.principle-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:20px 22px;box-shadow:var(--shadow-sm);flex:1;
-}
-.principle-num{
-  font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--accent);
-  margin-bottom:6px;display:block;
-}
-.principle-card h3{font-size:1.02rem;font-weight:700;margin:0 0 6px}
-.principle-card p{font-size:.9rem;color:var(--ink-2);margin:0;line-height:1.58}
-
-.deep-banner{
-  margin-top:20px;background:var(--bg-soft);border:1px solid var(--line-strong);
-  border-radius:16px;padding:18px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-}
-.deep-banner p{margin:0;font-size:.92rem;color:var(--ink-2)}
-.deep-banner strong{color:var(--ink)}
-.deep-banner-links{display:flex;flex-wrap:wrap;gap:10px}
-
-details.data-disclosure{margin-top:14px}
+details.data-disclosure{margin-top:22px}
 details.data-disclosure summary{
-  font-family:var(--mono);font-size:.75rem;color:var(--muted);cursor:pointer;
-  user-select:none;
+  font-family:var(--sans);font-size:.84rem;color:var(--muted);cursor:pointer;width:fit-content;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+  text-decoration-color:var(--rule);
 }
-.data-table-wrap{overflow-x:auto;margin-top:10px}
-table.metrics-table{
-  width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.78rem;
-}
-table.metrics-table th,table.metrics-table td{
-  padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;
-}
+details.data-disclosure summary:hover{color:var(--ink)}
+.data-table-wrap{overflow-x:auto;margin-top:14px;max-width:420px}
+table.metrics-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.84rem;font-variant-numeric:tabular-nums}
+table.metrics-table th{font-weight:500;color:var(--muted);border-bottom:1px solid var(--rule-strong)}
+table.metrics-table th,table.metrics-table td{padding:6px 0;text-align:left}
+table.metrics-table td{border-bottom:1px solid var(--rule)}
 table.metrics-table td:last-child,table.metrics-table th:last-child{text-align:right}
 
-/* ── Slide 05: Capabilities ────────────────────────────────────── */
-.cap-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+.telemetry{grid-column:10 / span 3;align-self:start}
+.telemetry .label{display:block;padding-bottom:12px}
+.wh-stat{border-top:1px solid var(--rule);padding:16px 0 18px}
+.wh-stat b{display:block;font-weight:400;font-size:2.1rem;line-height:1.05;letter-spacing:-.02em;margin-bottom:6px}
+.wh-stat span{font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.45;display:block}
+
+.principles{margin-top:clamp(48px,6vw,80px);row-gap:36px}
+.principle{grid-column:span 4;border-top:1px solid var(--rule-strong);padding-top:16px}
+.principle .label{display:block;margin-bottom:14px}
+.principle h3{font-weight:400;font-size:1.5rem;line-height:1.18;letter-spacing:-.014em;margin-bottom:10px}
+.principle p{font-size:1rem;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+
+.further{
+  margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid var(--rule);row-gap:14px;
 }
-@media (max-width:860px){.cap-grid{grid-template-columns:1fr}}
-.cap-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px;box-shadow:var(--shadow-sm);
-}
-.cap-icon{
-  width:42px;height:42px;border-radius:12px;background:var(--accent-soft);
-  color:var(--accent);display:grid;place-items:center;margin-bottom:16px;
-}
-.cap-card h3{
-  font-family:var(--display);font-weight:400;font-size:1.7rem;
-  margin:0 0 10px;line-height:1.1;
-}
-.cap-card p{font-size:.93rem;color:var(--ink-2);margin:0 0 16px;line-height:1.6}
-.cap-tags{display:flex;flex-wrap:wrap;gap:6px}
-.cap-tags span{
-  font-family:var(--mono);font-size:.71rem;color:var(--muted);
-  background:var(--bg-soft);padding:4px 9px;border-radius:7px;
+.further p{grid-column:1 / span 7;font-size:1.05rem;color:var(--ink-2);text-wrap:pretty}
+.further p strong{font-weight:500;color:var(--ink)}
+.further-links{grid-column:9 / span 4;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+@media (max-width:900px){
+  .velocity-figure,.telemetry,.principle,.further p,.further-links{grid-column:1 / -1}
+  .telemetry{margin-top:44px}
 }
 
-/* ── Slide 06: Contact & Archive ───────────────────────────────── */
-.contact-box{
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:24px;
-  padding:clamp(28px,5vw,52px);box-shadow:var(--shadow-md);
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
-  gap:clamp(24px,4vw,48px);align-items:center;
+/* ── Capabilities ──────────────────────────────────────────────── */
+.cap-grid{row-gap:36px}
+.cap{grid-column:span 4;border-top:1px solid var(--rule-strong);padding-top:16px}
+.cap h3{font-weight:400;font-size:1.7rem;line-height:1.12;letter-spacing:-.016em;margin-bottom:12px;text-wrap:balance}
+.cap p{font-size:1rem;line-height:1.6;color:var(--ink-2);margin-bottom:18px;text-wrap:pretty}
+.cap-tags{font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--muted)}
+.cap-tags{display:flex;flex-wrap:wrap;gap:2px 1.75em}
+@media (max-width:900px){.cap{grid-column:1 / -1}}
+
+/* ── Contact ───────────────────────────────────────────────────── */
+.contact{border-top:1px solid var(--rule-strong);padding-top:18px;row-gap:14px}
+.contact > .label{grid-column:1 / -1;margin-bottom:clamp(16px,2.5vw,32px)}
+.contact-main{grid-column:1 / span 7}
+.contact-main h2{
+  font-weight:400;font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.03;letter-spacing:-.028em;
+  margin-bottom:22px;text-wrap:balance;
 }
-@media (max-width:820px){.contact-box{grid-template-columns:1fr}}
-.contact-box h2{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.02;margin:0 0 14px;
+.contact-main p{font-size:1.15rem;line-height:1.55;color:var(--ink-2);max-width:34em;text-wrap:pretty}
+.contact-email{
+  display:inline-block;margin-top:30px;font-size:clamp(1.35rem,2.6vw,2rem);letter-spacing:-.012em;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+  text-decoration-color:var(--accent);transition:color .15s ease;overflow-wrap:anywhere;
 }
-.contact-box h2 em{font-style:italic;color:var(--accent)}
-.contact-box p{font-size:1rem;color:var(--ink-2);margin:0 0 24px;max-width:46ch}
-.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
-.archive-box{
-  background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;
-  padding:20px 22px;
-}
-.archive-box h3{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 12px;
-}
-.archive-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.contact-email:hover{color:var(--accent)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;align-items:baseline}
+.archive{grid-column:9 / span 4;align-self:end}
+.archive h3{margin-bottom:12px}
+.archive-list li{border-top:1px solid var(--rule)}
+.archive-list li:last-child{border-bottom:1px solid var(--rule)}
 .archive-list a,.archive-list button{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  width:100%;padding:8px 10px;border-radius:9px;font-size:.87rem;
-  color:var(--ink);transition:background .15s;text-align:left;
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;
+  padding:11px 0;font-family:var(--sans);font-size:.9rem;color:var(--ink);transition:color .15s ease;
 }
-.archive-list a:hover,.archive-list button:hover{background:var(--surface)}
-.archive-list small{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.archive-list small{font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .15s ease}
+.archive-list a:hover,.archive-list button:hover,
+.archive-list a:hover small,.archive-list button:hover small{color:var(--accent)}
+@media (max-width:900px){
+  .contact-main,.archive{grid-column:1 / -1}
+  .archive{margin-top:44px}
+}
 
 footer.site-footer{
-  padding:28px 0 42px;border-top:1px solid var(--line);
-  font-size:.82rem;color:var(--muted);
+  border-top:1px solid var(--rule);padding:22px 0 40px;
+  font-family:var(--sans);font-size:.82rem;color:var(--muted);
 }
-.footer-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-}
-.footer-links{display:flex;flex-wrap:wrap;gap:14px}
+.footer-inner{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 20px}
 .footer-links a:hover{color:var(--ink)}
 
-/* ── Deep-Dive Modal ───────────────────────────────────────────── */
+/* ── Deep-dive sheet ───────────────────────────────────────────── */
 .modal-backdrop{
-  position:fixed;inset:0;z-index:150;
-  background:rgba(15,12,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  display:grid;place-items:center;padding:clamp(14px,3vw,32px);
+  position:fixed;inset:0;z-index:150;background:var(--scrim);
+  display:grid;place-items:center;padding:clamp(12px,3vw,32px);
 }
 .modal-backdrop[hidden]{display:none}
 .modal-sheet{
-  background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
-  border-radius:22px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;
-  box-shadow:var(--shadow-lg);padding:clamp(22px,4vw,34px);position:relative;
+  background:var(--bg);color:var(--ink);border:1px solid var(--rule);
+  max-width:700px;width:100%;max-height:90vh;overflow-y:auto;
+  padding:clamp(24px,4.5vw,48px);position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.28);
 }
-.modal-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  margin-bottom:18px;
-}
-.modal-title{
-  font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,2.7rem);
-  line-height:1.04;margin:8px 0 0;
-}
-.modal-close{
-  width:36px;height:36px;border-radius:99px;border:1px solid var(--line);
-  display:grid;place-items:center;flex:none;color:var(--ink-2);
-}
-.modal-close:hover{background:var(--bg-soft);color:var(--ink)}
-.modal-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.modal-section h4{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent);margin:0 0 8px;
-}
-.modal-section p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.65}
-.modal-bullets{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:.93rem}
-.modal-bullets li{margin:5px 0}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.modal-title{font-weight:400;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.04;letter-spacing:-.022em;margin-top:10px}
+.modal-close{width:36px;height:36px;display:grid;place-items:center;flex:none;color:var(--muted);margin:-6px -8px 0 0}
+.modal-close:hover{color:var(--ink)}
+.modal-hook{font-size:1.25rem;line-height:1.4;text-wrap:pretty}
+.modal-section{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule)}
+.modal-section h4{margin-bottom:10px}
+.modal-section p{font-size:1.03rem;color:var(--ink-2);line-height:1.6}
+.modal-bullets{list-style:none;color:var(--ink-2);font-size:1.03rem;line-height:1.55}
+.modal-bullets li{position:relative;padding-left:1.4em;margin:8px 0}
+.modal-bullets li::before{content:"—";position:absolute;left:0;color:var(--muted)}
+.modal-stack{font-family:var(--sans);font-size:.88rem;color:var(--ink-2);line-height:1.6}
+.modal-stack span + span::before{content:"·";margin:0 .55em;color:var(--muted)}
 .modal-footer{
-  margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:28px;padding-top:16px;border-top:1px solid var(--rule-strong);
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
 }
-.modal-nav{display:flex;gap:8px}
+.modal-nav{display:flex;gap:24px}
 
-/* ── Toast ─────────────────────────────────────────────────────── */
 .toast{
-  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
-  z-index:200;background:var(--ink);color:var(--bg);
-  padding:10px 18px;border-radius:99px;font-size:.86rem;font-weight:500;
-  box-shadow:var(--shadow-md);opacity:0;pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease;
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);
+  z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;
+  font-family:var(--sans);font-size:.85rem;max-width:calc(100vw - 32px);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ── Subtle animations + reduced motion ────────────────────────── */
+/* Murmur waveform: scale each bar about its own centre, never past its drawn height. */
 @keyframes wavePulse{
-  0%,100%{transform:scaleY(.55)}
-  50%{transform:scaleY(1.15)}
+  0%,100%{transform:scaleY(.45)}
+  50%{transform:scaleY(1)}
 }
-.wave-bar{transform-origin:center;animation:wavePulse 1.6s ease-in-out infinite}
+.wave-bar{transform-box:fill-box;transform-origin:50% 50%;animation:wavePulse 1.6s ease-in-out infinite}
 .wave-bar:nth-child(2n){animation-delay:.22s}
 .wave-bar:nth-child(3n){animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){
@@ -693,14 +492,10 @@ footer.site-footer{
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
 
 <header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="#overview">
-      <span class="brand-mark" aria-hidden="true">G</span>
-      <span>George Nijo</span>
-    </a>
+    <a class="brand" href="#overview">George Nijo</a>
     <nav aria-label="Primary sections">
       <ul class="nav-links">
         <li><a href="#overview" data-nav="overview">Overview</a></li>
@@ -711,184 +506,85 @@ footer.site-footer{
       </ul>
     </nav>
     <div class="nav-actions">
+      <a class="link" href="#contact">Say hello</a>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light or dark theme">
-        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="btn btn-primary btn-sm" href="#contact">Say hello</a>
     </div>
   </div>
 </header>
 
-<aside class="deck-rail" aria-label="Pitch deck slides">
-  <a href="#overview" data-rail="overview" aria-label="Slide 1: Overview"><span>01 · Overview</span></a>
-  <a href="#featured" data-rail="featured" aria-label="Slide 2: Featured work"><span>02 · Featured</span></a>
-  <a href="#all-work" data-rail="all-work" aria-label="Slide 3: Everything built"><span>03 · All Work</span></a>
-  <a href="#how-i-ship" data-rail="how-i-ship" aria-label="Slide 4: How I ship"><span>04 · How I Ship</span></a>
-  <a href="#capabilities" data-rail="capabilities" aria-label="Slide 5: Capabilities"><span>05 · Capabilities</span></a>
-  <a href="#contact" data-rail="contact" aria-label="Slide 6: Contact"><span>06 · Contact</span></a>
-</aside>
-
 <main id="main">
 
-  <!-- ══ SLIDE 01: OVERVIEW / HERO ══════════════════════════════════ -->
-  <section class="slide hero" id="overview">
+  <!-- ══ OVERVIEW ═══════════════════════════════════════════════════ -->
+  <section class="hero" id="overview">
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="status-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Boston, MA · Full-Stack, Native &amp; AI Systems Engineer</span>
-          </div>
-          <h1>I build and ship <em>real software</em> — unusually fast.</h1>
-          <p class="hero-lede">
-            Hi, I'm <strong>George Nijo</strong>. If we just met and you're wondering what I actually do:
-            I design and ship complete products across <strong>macOS, iOS, web, smart-home hardware, and cloud infrastructure</strong> — using my own AI-assisted engineering workflow so one builder can execute like a full team.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#featured">Explore what I've built ↓</a>
-            <a class="btn btn-secondary" href="mailto:george.nijo8@gmail.com">george.nijo8@gmail.com</a>
-          </div>
-          <div class="hero-links">
-            <a href="https://github.com/georgenijo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <span>·</span>
-            <a href="https://www.linkedin.com/in/georgenijo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <span>·</span>
-            <a href="/factory.html">Software Factory manifesto</a>
-            <span>·</span>
-            <a href="/dossier.html">Printable dossier</a>
-          </div>
+      <p class="label">Boston, MA · Full-Stack, Native &amp; AI Systems Engineer</p>
+      <h1>I build and ship real software — unusually fast.</h1>
+
+      <div class="grid">
+        <p class="hero-lede">
+          Hi, I'm <strong>George Nijo</strong>. If we just met and you're wondering what I actually do:
+          I design and ship complete products across <strong>macOS, iOS, web, smart-home hardware, and cloud infrastructure</strong> — using my own AI-assisted engineering workflow so one builder can execute like a full team.
+        </p>
+        <div class="hero-cta">
+          <a class="link" href="#featured">Explore what I've built ↓</a>
+          <a class="link" href="mailto:george.nijo8@gmail.com">george.nijo8@gmail.com</a>
         </div>
-
-        <div class="hero-bento" aria-label="Quick preview of flagship products">
-          <button type="button" class="mini-tile" data-open-project="murmur">
-            <div class="mini-vis">
-              <svg viewBox="0 0 220 138" aria-hidden="true">
-                <rect width="220" height="138" fill="#17130f"/>
-                <rect x="26" y="46" width="168" height="46" rx="23" fill="#26201a" stroke="#3f342b"/>
-                <circle cx="51" cy="69" r="7" fill="#e8674b"/>
-                <g fill="#f3ece1">
-                  <rect class="wave-bar" x="72" y="61" width="4" height="16" rx="2"/>
-                  <rect class="wave-bar" x="82" y="54" width="4" height="30" rx="2"/>
-                  <rect class="wave-bar" x="92" y="59" width="4" height="20" rx="2"/>
-                  <rect class="wave-bar" x="102" y="51" width="4" height="36" rx="2"/>
-                  <rect class="wave-bar" x="112" y="57" width="4" height="24" rx="2"/>
-                  <rect class="wave-bar" x="122" y="62" width="4" height="14" rx="2"/>
-                </g>
-                <text x="142" y="73" fill="#a89c8c" font-family="monospace" font-size="10">GPU</text>
-              </svg>
-            </div>
-            <div class="mini-meta">
-              <span class="mini-title">Murmur</span>
-              <span class="mini-tag">168 releases</span>
-            </div>
-            <p class="mini-desc">Offline Mac voice dictation on Apple Silicon GPU.</p>
-          </button>
-
-          <button type="button" class="mini-tile" data-open-project="home-vision">
-            <div class="mini-vis">
-              <svg viewBox="0 0 220 138" aria-hidden="true">
-                <rect width="220" height="138" fill="#121821"/>
-                <polygon points="34,92 110,48 186,92 110,126" fill="#1b2636" stroke="#3b5374" stroke-width="1.5"/>
-                <line x1="72" y1="70" x2="148" y2="109" stroke="#2c415e" stroke-dasharray="3 3"/>
-                <path d="M110,48 L156,96 A52,30 0 0,1 84,104 Z" fill="rgba(94,162,247,.18)"/>
-                <circle cx="118" cy="86" r="14" fill="rgba(74,222,128,.18)"/>
-                <circle cx="118" cy="86" r="5" fill="#4ade80"/>
-                <text x="16" y="24" fill="#93b4e0" font-family="monospace" font-size="9">LIVE 3D · 6 SENSORS</text>
-              </svg>
-            </div>
-            <div class="mini-meta">
-              <span class="mini-title">Home Vision</span>
-              <span class="mini-tag">3D + iOS</span>
-            </div>
-            <p class="mini-desc">Live 3D apartment presence map &amp; radar fusion.</p>
-          </button>
-
-          <button type="button" class="mini-tile" data-open-project="whoop">
-            <div class="mini-vis">
-              <svg viewBox="0 0 220 138" aria-hidden="true">
-                <rect width="220" height="138" fill="#121714"/>
-                <circle cx="64" cy="70" r="30" fill="none" stroke="#25362b" stroke-width="7"/>
-                <circle cx="64" cy="70" r="30" fill="none" stroke="#4ade80" stroke-width="7" stroke-dasharray="162 190" stroke-linecap="round" transform="rotate(-90 64 70)"/>
-                <text x="64" y="75" fill="#f3ece1" font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle">86%</text>
-                <rect x="112" y="40" width="90" height="58" rx="10" fill="#1b251f" stroke="#2c3e33"/>
-                <text x="122" y="59" fill="#4ade80" font-family="monospace" font-size="8.5">AI COACH</text>
-                <rect x="122" y="68" width="66" height="5" rx="2.5" fill="#7c9385"/>
-                <rect x="122" y="79" width="48" height="5" rx="2.5" fill="#4c6154"/>
-              </svg>
-            </div>
-            <div class="mini-meta">
-              <span class="mini-title">Whoop Hub</span>
-              <span class="mini-tag">Web + iOS</span>
-            </div>
-            <p class="mini-desc">Biometric analytics &amp; AI coach writing workout plans.</p>
-          </button>
-
-          <button type="button" class="mini-tile" data-open-project="volta">
-            <div class="mini-vis">
-              <svg viewBox="0 0 220 138" aria-hidden="true">
-                <rect width="220" height="138" fill="#14131c"/>
-                <rect x="24" y="24" width="172" height="90" rx="14" fill="#1e1c2b" stroke="#34304c"/>
-                <text x="38" y="46" fill="#9f97c4" font-family="monospace" font-size="9">VOLTA · PRIVATE</text>
-                <text x="38" y="77" fill="#f3ece1" font-family="sans-serif" font-weight="700" font-size="24">82%</text>
-                <text x="96" y="77" fill="#9f97c4" font-family="sans-serif" font-size="12">268 mi</text>
-                <rect x="38" y="90" width="144" height="8" rx="4" fill="#2d2942"/>
-                <rect x="38" y="90" width="118" height="8" rx="4" fill="#5ea2f7"/>
-              </svg>
-            </div>
-            <div class="mini-meta">
-              <span class="mini-title">Volta</span>
-              <span class="mini-tag">SwiftUI</span>
-            </div>
-            <p class="mini-desc">Native iOS Tesla analytics on a private backend.</p>
-          </button>
-        </div>
+        <ul class="hero-links">
+          <li><a href="https://github.com/georgenijo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/georgenijo/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/factory.html">Software Factory manifesto <span aria-hidden="true">→</span></a></li>
+          <li><a href="/dossier.html">Printable dossier <span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
 
-      <div class="proof-strip" aria-label="Verified 2026 headline numbers">
-        <div class="proof-card">
-          <span class="proof-val num">15<em>+</em></span>
-          <span class="proof-label">Shipped apps &amp; systems</span>
-          <span class="proof-note">macOS, iOS, web, IoT &amp; private cloud</span>
+      <div class="grid figures" aria-label="Verified 2026 headline numbers">
+        <div class="figure-item">
+          <span class="figure-val num">15+</span>
+          <span class="figure-label">Shipped apps &amp; systems</span>
+          <span class="figure-note">macOS, iOS, web, IoT &amp; private cloud</span>
         </div>
-        <div class="proof-card">
-          <span class="proof-val num">168</span>
-          <span class="proof-label">Releases of one Mac app</span>
-          <span class="proof-note">Murmur v0.71.0 · 3,003 commits</span>
+        <div class="figure-item">
+          <span class="figure-val num">168</span>
+          <span class="figure-label">Releases of one Mac app</span>
+          <span class="figure-note">Murmur v0.71.0 · 3,003 commits</span>
         </div>
-        <div class="proof-card">
-          <span class="proof-val num">1,783</span>
-          <span class="proof-label">Pull requests in 2026</span>
-          <span class="proof-note">Up from 3 in 2025 · 22 active repos</span>
+        <div class="figure-item">
+          <span class="figure-val num">1,783</span>
+          <span class="figure-label">Pull requests in 2026</span>
+          <span class="figure-note">Up from 3 in 2025 · 22 active repos</span>
         </div>
-        <div class="proof-card">
-          <span class="proof-val num">11,012</span>
-          <span class="proof-label">Clean contributions (2026)</span>
-          <span class="proof-note">99× 2025 monthly pace · bots excluded</span>
+        <div class="figure-item">
+          <span class="figure-val num">11,012</span>
+          <span class="figure-label">Clean contributions (2026)</span>
+          <span class="figure-note">99× 2025 monthly pace · bots excluded</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ SLIDE 02: FLAGSHIP WORK ════════════════════════════════════ -->
-  <section class="slide" id="featured">
+  <!-- ══ FEATURED WORK ══════════════════════════════════════════════ -->
+  <section id="featured">
     <div class="wrap">
-      <div class="slide-eyebrow">
-        <span class="slide-num">02 / 06</span>
-        <span>Featured work</span>
-      </div>
-      <div class="slide-head">
-        <h2 class="slide-title">Six things I'm <em>most proud of.</em></h2>
-        <p class="slide-sub">
-          Real products built to solve real problems — no toy demos. Click any card for the full pitch sheet, engineering story, and live links.
+      <div class="grid sec-head">
+        <p class="label">Featured work</p>
+        <h2>Six things I'm most proud of.</h2>
+        <p class="sec-sub">
+          Real products built to solve real problems — no toy demos. Each one opens to the full pitch sheet, engineering story, and live links.
         </p>
       </div>
 
       <div class="flagship-grid">
 
-        <!-- 1. Murmur -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">01</span>
+            <h3>Murmur</h3>
+            <p class="label project-kind">macOS app · Open source · v0.71.0 · Dec 2026</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Murmur macOS floating dictation pill with live waveform">
               <defs>
@@ -924,29 +620,28 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-accent">macOS App · Open Source</span>
-              <span class="pill">v0.71.0 · Dec 2026</span>
-            </div>
-            <h3>Murmur</h3>
             <p class="project-hook">Hold a key, speak, let go — instant voice-to-text anywhere on your Mac, 100% offline.</p>
             <p class="project-desc">
               A commercial-grade Apple Silicon dictation app running speech recognition locally on the Metal GPU. No subscription, no account, no audio ever leaves your laptop — complete with auto-updates, smart silence detection, and a one-drag DMG installer.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">168 GitHub releases</span>
-              <span class="stat-chip">3,003 commits</span>
-              <span class="stat-chip">Rust · Tauri · Whisper</span>
-            </div>
+            <ul class="facts">
+              <li>168 GitHub releases</li>
+              <li>3,003 commits</li>
+              <li>Rust · Tauri · Whisper</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="murmur">Read deep dive →</button>
-              <a class="ext-link" href="https://github.com/georgenijo/murmur-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <button type="button" class="link" data-open-project="murmur">Read deep dive →</button>
+              <a class="link" href="https://github.com/georgenijo/murmur-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 2. Home Vision -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">02</span>
+            <h3>Home Vision</h3>
+            <p class="label project-kind">Hardware + AI · Running 24/7 · 3D web + iOS TestFlight</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Home Vision live 3D apartment presence map with sensor fusion">
               <rect width="640" height="360" fill="#101722"/>
@@ -981,29 +676,28 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-live">Running 24/7 · Hardware + AI</span>
-              <span class="pill">3D Web + iOS TestFlight</span>
-            </div>
-            <h3>Home Vision</h3>
             <p class="project-hook">A live 3D presence map of my apartment that fuses six sensor streams to run my home.</p>
             <p class="project-desc">
               Combines cameras with pose estimation, mmWave radar, ESP32 Wi-Fi sensing, Bluetooth, and smart locks into a real-time 3D view of room activity and automated lighting — paired with a custom SwiftUI iPhone app that collects one-tap ground-truth check-ins to score its own models.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">426 commits</span>
-              <span class="stat-chip">6 fused sensors</span>
-              <span class="stat-chip">Python · Three.js · SwiftUI</span>
-            </div>
+            <ul class="facts">
+              <li>426 commits</li>
+              <li>6 fused sensors</li>
+              <li>Python · Three.js · SwiftUI</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="home-vision">Read deep dive →</button>
-              <span class="pill">Private home system</span>
+              <button type="button" class="link" data-open-project="home-vision">Read deep dive →</button>
+              <span class="quiet">Private home system</span>
             </div>
           </div>
         </article>
 
-        <!-- 3. Whoop Health Hub -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">03</span>
+            <h3>Whoop Health Hub + AI Coach</h3>
+            <p class="label project-kind">Web + native iOS · Open source · Multi-tenant</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Whoop Health Hub recovery ring, trend chart, and AI coach workout card">
               <rect width="640" height="360" fill="#101613"/>
@@ -1028,29 +722,28 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-accent">Web + Native iOS · Open Source</span>
-              <span class="pill">Multi-Tenant</span>
-            </div>
-            <h3>Whoop Health Hub + AI Coach</h3>
             <p class="project-hook">Full-stack biometric analytics and an AI coach that turns months of data into workout plans.</p>
             <p class="project-desc">
               Pairs a Next.js web app and a native SwiftUI iOS client over one authenticated API. Ingests live Whoop OAuth webhooks and Apple HealthKit workouts, encrypts per-user tokens, and shares AI-authored recovery plans seamlessly across desktop and phone.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">562 commits</span>
-              <span class="stat-chip">Sign in with Apple</span>
-              <span class="stat-chip">Next.js · SwiftUI · SQLite</span>
-            </div>
+            <ul class="facts">
+              <li>562 commits</li>
+              <li>Sign in with Apple</li>
+              <li>Next.js · SwiftUI · SQLite</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="whoop">Read deep dive →</button>
-              <a class="ext-link" href="https://github.com/georgenijo/whoop-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <button type="button" class="link" data-open-project="whoop">Read deep dive →</button>
+              <a class="link" href="https://github.com/georgenijo/whoop-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 4. Volta -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">04</span>
+            <h3>Volta</h3>
+            <p class="label project-kind">iOS app + widgets · Open source · TestFlight CI</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Volta iOS Tesla analytics app and home screen widgets">
               <rect width="640" height="360" fill="#13121c"/>
@@ -1079,29 +772,28 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-accent">iOS App + Widgets · Open Source</span>
-              <span class="pill">TestFlight CI</span>
-            </div>
-            <h3>Volta</h3>
             <p class="project-hook">A sleek native iPhone app for Tesla analytics &amp; charging — without selling your location history.</p>
             <p class="project-desc">
               Built for owners who want crisp drive analytics, battery health tracking, and home-screen widgets without handing car credentials to a cloud subscription. SwiftUI frontend talking to a custom Bun/Hono API over self-hosted Postgres via Tailscale.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">SwiftUI + Widgets</span>
-              <span class="stat-chip">Bun + Hono + Postgres</span>
-              <span class="stat-chip">Xcode Cloud CI</span>
-            </div>
+            <ul class="facts">
+              <li>SwiftUI + Widgets</li>
+              <li>Bun + Hono + Postgres</li>
+              <li>Xcode Cloud CI</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="volta">Read deep dive →</button>
-              <a class="ext-link" href="https://github.com/georgenijo/volta" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <button type="button" class="link" data-open-project="volta">Read deep dive →</button>
+              <a class="link" href="https://github.com/georgenijo/volta" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 5. St. Basil's Boston -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">05</span>
+            <h3>St. Basil's Boston</h3>
+            <p class="label project-kind">Live in production · Real organization</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="St. Basil's Boston live production website and member portal">
               <rect width="640" height="360" fill="#f2ebe0"/>
@@ -1132,29 +824,28 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-live">Live in Production</span>
-              <span class="pill">Real Organization</span>
-            </div>
-            <h3>St. Basil's Boston</h3>
             <p class="project-hook">Full production rebuild for a real Boston community — public site, member portal, and admin suite.</p>
             <p class="project-desc">
               Replaced a legacy static website with a complete modern web application: editorial CMS for non-technical volunteers, recurring event calendar with ICS feeds and RSVPs, family directory, payments, and email broadcasts — shipped via an agent ticket workflow.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">350 commits</span>
-              <span class="stat-chip">Next.js 15 · Sanity</span>
-              <span class="stat-chip">Supabase · Resend</span>
-            </div>
+            <ul class="facts">
+              <li>350 commits</li>
+              <li>Next.js 15 · Sanity</li>
+              <li>Supabase · Resend</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="stbasils">Read deep dive →</button>
-              <a class="ext-link" href="https://stbasilsboston.org" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+              <button type="button" class="link" data-open-project="stbasils">Read deep dive →</button>
+              <a class="link" href="https://stbasilsboston.org" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 6. Family Host -->
         <article class="project-card">
+          <div class="project-head">
+            <span class="project-no num">06</span>
+            <h3>Family Host</h3>
+            <p class="label project-kind">Self-hosted platform · ~88k lines</p>
+          </div>
           <div class="project-visual">
             <svg viewBox="0 0 640 360" role="img" aria-label="Family Host private PaaS deployment pipeline with managed Postgres">
               <rect width="640" height="360" fill="#161412"/>
@@ -1188,23 +879,18 @@ footer.site-footer{
             </svg>
           </div>
           <div class="project-body">
-            <div class="project-top">
-              <span class="pill pill-live">Self-Hosted Platform</span>
-              <span class="pill">~88k Lines</span>
-            </div>
-            <h3>Family Host</h3>
             <p class="project-hook">My own private Vercel + Cloud IDE — push code, get an isolated HTTPS app and Postgres database.</p>
             <p class="project-desc">
               An invite-only hosting platform built from scratch on owned hardware with Python standard library and a Node CLI. Gives approved users persistent browser coding workspaces, isolated container deployments, instant rollbacks, and backup-verified managed Postgres.
             </p>
-            <div class="project-stats">
-              <span class="stat-chip">456 commits</span>
-              <span class="stat-chip">Managed Postgres</span>
-              <span class="stat-chip">Python · Node · Docker</span>
-            </div>
+            <ul class="facts">
+              <li>456 commits</li>
+              <li>Managed Postgres</li>
+              <li>Python · Node · Docker</li>
+            </ul>
             <div class="project-actions">
-              <button type="button" class="deep-dive-btn" data-open-project="family-host">Read deep dive →</button>
-              <span class="pill">Invite-only cloud</span>
+              <button type="button" class="link" data-open-project="family-host">Read deep dive →</button>
+              <span class="quiet">Invite-only cloud</span>
             </div>
           </div>
         </article>
@@ -1213,253 +899,197 @@ footer.site-footer{
     </div>
   </section>
 
-  <!-- ══ SLIDE 03: EVERYTHING ELSE I'VE SHIPPED ═════════════════════ -->
-  <section class="slide" id="all-work">
+  <!-- ══ EVERYTHING ELSE ════════════════════════════════════════════ -->
+  <section id="all-work">
     <div class="wrap">
-      <div class="slide-eyebrow">
-        <span class="slide-num">03 / 06</span>
-        <span>The full shelf</span>
-      </div>
-      <div class="slide-head">
-        <h2 class="slide-title">Everything else <em>I've shipped.</em></h2>
-        <p class="slide-sub">
+      <div class="grid sec-head">
+        <p class="label">The full shelf</p>
+        <h2>Everything else I've shipped.</h2>
+        <p class="sec-sub">
           From ultra-lean Rust macOS utilities and iOS film cameras to ClickHouse telemetry warehouses and open-source agent tooling.
         </p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All (14)</button>
-        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="native">macOS &amp; iOS (5)</button>
-        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web &amp; Browser (3)</button>
-        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI &amp; Cloud Infra (5)</button>
-        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="creative">Creative (1)</button>
+        <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All <span class="count">14</span></button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="native">macOS &amp; iOS <span class="count">5</span></button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web &amp; Browser <span class="count">3</span></button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI &amp; Cloud Infra <span class="count">5</span></button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="creative">Creative <span class="count">1</span></button>
       </div>
 
       <div class="shelf-grid" id="shelf-grid">
         <article class="shelf-card" data-cat="native">
-          <div class="shelf-head">
-            <span class="shelf-name">Flick</span>
-            <span class="shelf-lang">Rust · macOS</span>
-          </div>
+          <h3 class="shelf-name">Flick</h3>
           <p class="shelf-desc">Ultra-lean ⌥Tab window switcher for macOS — every window across spaces, 15–18 MB RAM idle, zero screen-recording permission needed.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Rust · macOS</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/flick" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="native">
-          <div class="shelf-head">
-            <span class="shelf-name">Aperture</span>
-            <span class="shelf-lang">Swift · iOS</span>
-          </div>
+          <h3 class="shelf-name">Aperture</h3>
           <p class="shelf-desc">Native iOS vintage film camera with 4 real Core Image/Metal film recipes (halation, light leaks, short-film mode) and local development.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Swift · iOS</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/aperture" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="native">
-          <div class="shelf-head">
-            <span class="shelf-name">Fleetmap</span>
-            <span class="shelf-lang">SwiftUI · Go</span>
-          </div>
+          <h3 class="shelf-name">Fleetmap</h3>
           <p class="shelf-desc">Live visual map of what your Mac is actually running — every process sized by RAM, colored by CPU, and wired by live TCP/Unix sockets.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">SwiftUI · Go</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/fleetmap" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="native">
-          <div class="shelf-head">
-            <span class="shelf-name">Ghosthands</span>
-            <span class="shelf-lang">Python · MLX</span>
-          </div>
+          <h3 class="shelf-name">Ghosthands</h3>
           <p class="shelf-desc">Free, local macOS computer-use agent. A small MLX model drives native apps via the Accessibility tree without stealing your cursor, then replays deterministically.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Python · MLX</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/ghosthands" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="native">
-          <div class="shelf-head">
-            <span class="shelf-name">Gauge</span>
-            <span class="shelf-lang">Swift · macOS</span>
-          </div>
+          <h3 class="shelf-name">Gauge</h3>
           <p class="shelf-desc">Deliberately minimal macOS menu bar app showing Claude session and weekly usage pace at a glance, and nothing else.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Swift · macOS</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/Gauge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="web">
-          <div class="shelf-head">
-            <span class="shelf-name">Finance Dashboard</span>
-            <span class="shelf-lang">Next.js · Python</span>
-          </div>
+          <h3 class="shelf-name">Finance Dashboard</h3>
           <p class="shelf-desc">Private always-on net worth, credit utilization, and 12-month cash-flow hub backed by read-only Plaid sync and Fernet-encrypted SQLite.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Next.js · Python</p>
+          <p class="shelf-foot">
             <span>Private · zero LLM calls</span>
             <span>Tailnet hosted</span>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="web">
-          <div class="shelf-head">
-            <span class="shelf-name">Inbox Code</span>
-            <span class="shelf-lang">JS · Chrome MV3</span>
-          </div>
+          <h3 class="shelf-name">Inbox Code</h3>
           <p class="shelf-desc">Browser extension that locally reads incoming Gmail verification codes, matches the sender automatically, and offers one-click autofill.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">JS · Chrome MV3</p>
+          <p class="shelf-foot">
             <span>Open source · 100% local</span>
             <a class="shelf-link" href="https://github.com/georgenijo/inbox-code-extension" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="web">
-          <div class="shelf-head">
-            <span class="shelf-name">Dusk</span>
-            <span class="shelf-lang">JS · OKLCH</span>
-          </div>
+          <h3 class="shelf-name">Dusk</h3>
           <p class="shelf-desc">Adaptive dark mode extension for Chromium — respects native dark themes first, converts stubborn pages in OKLCH, and caches per-site fixes.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">JS · OKLCH</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/dusk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="ai">
-          <div class="shelf-head">
-            <span class="shelf-name">Fleet &amp; Fleet Warehouse</span>
-            <span class="shelf-lang">Python · ClickHouse</span>
-          </div>
+          <h3 class="shelf-name">Fleet &amp; Fleet Warehouse</h3>
           <p class="shelf-desc">Control plane for my 5-machine Tailscale mesh plus a live ClickHouse warehouse indexing 62.5B AI tokens, 449k calls, and 11k agent sessions.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Python · ClickHouse</p>
+          <p class="shelf-foot">
             <span>515+ commits · private</span>
             <a class="shelf-link" href="/factory.html">See architecture →</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="ai">
-          <div class="shelf-head">
-            <span class="shelf-name">Agent-Mesh</span>
-            <span class="shelf-lang">Go stdlib</span>
-          </div>
+          <h3 class="shelf-name">Agent-Mesh</h3>
           <p class="shelf-desc">Local-first coordination fabric letting Claude Code, Codex, and Cursor share file claims, presence, and a blackboard so parallel agents never collide.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Go stdlib</p>
+          <p class="shelf-foot">
             <span>213 commits · Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/agent-mesh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="ai">
-          <div class="shelf-head">
-            <span class="shelf-name">Usher</span>
-            <span class="shelf-lang">Go · MCP</span>
-          </div>
+          <h3 class="shelf-name">Usher</h3>
           <p class="shelf-desc">Single MCP broker sitting in front of every tool server — routes, trims bloated context, arbitrates permissions, and audits every call.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Go · MCP</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/usher" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="ai">
-          <div class="shelf-head">
-            <span class="shelf-name">Hangar</span>
-            <span class="shelf-lang">Rust</span>
-          </div>
+          <h3 class="shelf-name">Hangar</h3>
           <p class="shelf-desc">Multi-session control plane for long-running coding agents — scheduling, spend budgets, audit logs, and instant kill switches.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Rust</p>
+          <p class="shelf-foot">
             <span>Open source</span>
             <a class="shelf-link" href="https://github.com/georgenijo/hangar" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="ai">
-          <div class="shelf-head">
-            <span class="shelf-name">AgentOS</span>
-            <span class="shelf-lang">Python · ~139k LOC</span>
-          </div>
+          <h3 class="shelf-name">AgentOS</h3>
           <p class="shelf-desc">Self-hosted personal &amp; home agent operating system unifying coding tools, Discord/Google/GitHub automation, and Home Assistant under one backend.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">Python · ~139k LOC</p>
+          <p class="shelf-foot">
             <span>469 commits · private</span>
             <a class="shelf-link" href="/factory.html">Read more →</a>
-          </div>
+          </p>
         </article>
 
         <article class="shelf-card" data-cat="creative">
-          <div class="shelf-head">
-            <span class="shelf-name">NYC Viewfinder &amp; Star Maker</span>
-            <span class="shelf-lang">TypeScript · Python</span>
-          </div>
+          <h3 class="shelf-name">NYC Viewfinder &amp; Star Maker</h3>
           <p class="shelf-desc">Creative software experiments: an ONNX-matted head-locked short film with a custom synthesized beat-locked score in Remotion, plus a print-quality astronomical star map generator.</p>
-          <div class="shelf-foot">
+          <p class="shelf-lang">TypeScript · Python</p>
+          <p class="shelf-foot">
             <span>Creative engineering</span>
             <a class="shelf-link" href="https://github.com/georgenijo/star-maker" target="_blank" rel="noopener noreferrer">Star Maker ↗</a>
-          </div>
+          </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ══ SLIDE 04: HOW I SHIP THIS FAST ═════════════════════════════ -->
-  <section class="slide" id="how-i-ship">
+  <!-- ══ HOW I SHIP ═════════════════════════════════════════════════ -->
+  <section id="how-i-ship">
     <div class="wrap">
-      <div class="slide-eyebrow">
-        <span class="slide-num">04 / 06</span>
-        <span>How I ship this fast</span>
-      </div>
-      <div class="slide-head">
-        <h2 class="slide-title">The AI edge, <em>without the hype.</em></h2>
-        <p class="slide-sub">
+      <div class="grid sec-head">
+        <p class="label">How I ship this fast</p>
+        <h2>The AI edge, without the hype.</h2>
+        <p class="sec-sub">
           Anyone can generate sloppy code with AI. The hard part is turning AI into a disciplined engineering multiplier that ships reliable software week after week.
         </p>
       </div>
 
-      <div class="velocity-grid">
-        <div class="panel">
+      <div class="grid">
+        <div class="velocity-figure">
           <div class="chart-header">
-            <div>
-              <h3 class="chart-title">Clean GitHub contributions per month</h3>
-              <p class="chart-sub">Jan 2025 – Dec 2026 · automated bot commits excluded · Dec 2026 partial (6 days)</p>
-            </div>
+            <h3 class="chart-title">Clean GitHub contributions per month</h3>
             <div class="chart-readout num" id="chart-readout" aria-live="polite">
               Peak: <strong>2026-11 · 2,690</strong>
             </div>
           </div>
+          <p class="chart-sub">Jan 2025 – Dec 2026 · automated bot commits excluded · Dec 2026 partial (6 days)</p>
 
-          <div class="bars-wrap" id="velocity-bars" role="group" aria-label="Monthly GitHub contributions bar chart from January 2025 to December 2026">
-            <!-- Populated progressively; static exact table sits directly below for no-JS & accessibility -->
-          </div>
+          <div class="bars-wrap" id="velocity-bars" role="group" aria-label="Monthly GitHub contributions bar chart from January 2025 to December 2026"></div>
           <div class="chart-axis" aria-hidden="true">
-            <span>Jan 2025</span>
-            <span>Jul 2025</span>
-            <span>Jan 2026</span>
-            <span>Jun 2026</span>
-            <span>Nov 2026 (2,690)</span>
+            <span>2025</span>
+            <span>2026</span>
           </div>
 
-          <div class="warehouse-strip" aria-label="Fleet Warehouse telemetry through December 6, 2026">
-            <div class="wh-stat">
-              <b class="num">62.5B</b>
-              <span>AI tokens logged in ClickHouse</span>
-            </div>
-            <div class="wh-stat">
-              <b class="num">4,072</b>
-              <span>Fanned-out subagents run</span>
-            </div>
-            <div class="wh-stat">
-              <b class="num">5 machines</b>
-              <span>Personal Tailscale build mesh</span>
-            </div>
-          </div>
-
-          <details class="data-disclosure">
+          <details class="data-disclosure" id="velocity-details" open>
             <summary>View exact monthly numbers &amp; methodology (2025–2026)</summary>
             <div class="data-table-wrap">
               <table class="metrics-table" id="velocity-table">
@@ -1497,119 +1127,119 @@ footer.site-footer{
           </details>
         </div>
 
-        <div class="principles-stack">
-          <article class="principle-card">
-            <span class="principle-num">01 · PARALLEL EXECUTION</span>
-            <h3>One human architect, parallel AI tracks</h3>
-            <p>Instead of babysitting a single chat window, I decompose features into isolated workstreams and fan them out across my 5-machine fleet — keeping my own attention on product taste, architecture, and decisions.</p>
-          </article>
-          <article class="principle-card">
-            <span class="principle-num">02 · INDEPENDENT REVIEW</span>
-            <h3>Every change gets a blind second opinion</h3>
-            <p>Code written by one AI model family is reviewed from scratch by a different model family with only the diff, intent, and test evidence. It catches subtle edge cases before users ever hit them.</p>
-          </article>
-          <article class="principle-card">
-            <span class="principle-num">03 · VERIFIED BUILDS</span>
-            <h3>Tested against the real running app</h3>
-            <p>Headless browsers, native macOS/iOS simulators, and real hardware check-ins verify that every shipped feature actually works end-to-end — not just that unit tests passed.</p>
-          </article>
+        <div class="telemetry" aria-label="Fleet Warehouse telemetry through December 6, 2026">
+          <span class="label">Fleet Warehouse</span>
+          <div class="wh-stat">
+            <b class="num">62.5B</b>
+            <span>AI tokens logged in ClickHouse</span>
+          </div>
+          <div class="wh-stat">
+            <b class="num">4,072</b>
+            <span>Fanned-out subagents run</span>
+          </div>
+          <div class="wh-stat">
+            <b class="num">5 machines</b>
+            <span>Personal Tailscale build mesh</span>
+          </div>
         </div>
       </div>
 
-      <div class="deep-banner">
+      <div class="grid principles">
+        <article class="principle">
+          <span class="label">01 · Parallel execution</span>
+          <h3>One human architect, parallel AI tracks</h3>
+          <p>Instead of babysitting a single chat window, I decompose features into isolated workstreams and fan them out across my 5-machine fleet — keeping my own attention on product taste, architecture, and decisions.</p>
+        </article>
+        <article class="principle">
+          <span class="label">02 · Independent review</span>
+          <h3>Every change gets a blind second opinion</h3>
+          <p>Code written by one AI model family is reviewed from scratch by a different model family with only the diff, intent, and test evidence. It catches subtle edge cases before users ever hit them.</p>
+        </article>
+        <article class="principle">
+          <span class="label">03 · Verified builds</span>
+          <h3>Tested against the real running app</h3>
+          <p>Headless browsers, native macOS/iOS simulators, and real hardware check-ins verify that every shipped feature actually works end-to-end — not just that unit tests passed.</p>
+        </article>
+      </div>
+
+      <div class="grid further">
         <p><strong>Want the full engineering deep-dive?</strong> My original interactive manifesto covers the 6-rule orchestration system, model routing, and live token burn across all machines.</p>
-        <div class="deep-banner-links">
-          <a class="btn btn-secondary btn-sm" href="/factory.html">Read Software Factory →</a>
-          <a class="btn btn-secondary btn-sm" href="/burn.html">Live Burn Log →</a>
+        <div class="further-links">
+          <a class="link" href="/factory.html">Read Software Factory →</a>
+          <a class="link" href="/burn.html">Live Burn Log →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ SLIDE 05: CAPABILITIES ═════════════════════════════════════ -->
-  <section class="slide" id="capabilities">
+  <!-- ══ CAPABILITIES ═══════════════════════════════════════════════ -->
+  <section id="capabilities">
     <div class="wrap">
-      <div class="slide-eyebrow">
-        <span class="slide-num">05 / 06</span>
-        <span>Where I fit best</span>
-      </div>
-      <div class="slide-head">
-        <h2 class="slide-title">What I bring to <em>a founding team.</em></h2>
-        <p class="slide-sub">
+      <div class="grid sec-head">
+        <p class="label">Where I fit best</p>
+        <h2>What I bring to a founding team.</h2>
+        <p class="sec-sub">
           Whether you're technical or non-technical, here's how all of those projects translate into real leverage on day one.
         </p>
       </div>
 
-      <div class="cap-grid">
-        <article class="cap-card">
-          <div class="cap-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
+      <div class="grid cap-grid">
+        <article class="cap">
           <h3>0 → 1 Product Delivery</h3>
           <p>Take a rough whiteboard concept and ship a polished web, macOS, or iOS product with real auth, data pipelines, CI/CD, and thoughtful UX in days instead of quarters.</p>
-          <div class="cap-tags">
-            <span>Next.js / React</span>
-            <span>SwiftUI / iOS</span>
-            <span>macOS / Tauri</span>
-            <span>Product Design</span>
-          </div>
+          <ul class="cap-tags">
+            <li>Next.js / React</li>
+            <li>SwiftUI / iOS</li>
+            <li>macOS / Tauri</li>
+            <li>Product Design</li>
+          </ul>
         </article>
 
-        <article class="cap-card">
-          <div class="cap-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
-          </div>
+        <article class="cap">
           <h3>Applied AI &amp; Agent Systems</h3>
           <p>Build reliable AI features and internal engineering workflows — multi-model routing, MCP tool brokers, evaluation loops, and ClickHouse cost/quality observability.</p>
-          <div class="cap-tags">
-            <span>Multi-Model Routing</span>
-            <span>MCP &amp; Tooling</span>
-            <span>Evals &amp; Telemetry</span>
-            <span>Local MLX / GPU</span>
-          </div>
+          <ul class="cap-tags">
+            <li>Multi-Model Routing</li>
+            <li>MCP &amp; Tooling</li>
+            <li>Evals &amp; Telemetry</li>
+            <li>Local MLX / GPU</li>
+          </ul>
         </article>
 
-        <article class="cap-card">
-          <div class="cap-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
-          </div>
+        <article class="cap">
           <h3>Systems &amp; Infrastructure</h3>
           <p>Comfortable all the way down the stack — from Rust Metal GPU pipelines and low-memory native utilities to self-hosted PaaS platforms, Postgres backups, and IoT sensor fusion.</p>
-          <div class="cap-tags">
-            <span>Rust &amp; Go</span>
-            <span>Python &amp; TypeScript</span>
-            <span>ClickHouse / SQLite</span>
-            <span>Tailscale / Docker</span>
-          </div>
+          <ul class="cap-tags">
+            <li>Rust &amp; Go</li>
+            <li>Python &amp; TypeScript</li>
+            <li>ClickHouse / SQLite</li>
+            <li>Tailscale / Docker</li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ══ SLIDE 06: CONTACT & ARCHIVE ════════════════════════════════ -->
-  <section class="slide" id="contact">
+  <!-- ══ CONTACT ════════════════════════════════════════════════════ -->
+  <section id="contact">
     <div class="wrap">
-      <div class="slide-eyebrow">
-        <span class="slide-num">06 / 06</span>
-        <span>Get in touch</span>
-      </div>
-
-      <div class="contact-box">
-        <div>
-          <h2>Let's build something <em>worth shipping.</em></h2>
+      <div class="grid contact">
+        <p class="label">Get in touch</p>
+        <div class="contact-main">
+          <h2>Let's build something worth shipping.</h2>
           <p>
             No forms, no funnels. If you're a founder building something ambitious, looking for a high-velocity engineer, or just want to nerd out over products and AI workflows — send me a note. I read email first.
           </p>
+          <a class="contact-email" href="mailto:george.nijo8@gmail.com" aria-label="Email george.nijo8@gmail.com">george.nijo8@gmail.com</a>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:george.nijo8@gmail.com">Email george.nijo8@gmail.com</a>
-            <button type="button" class="btn btn-secondary" id="copy-email" data-copy="george.nijo8@gmail.com">Copy email</button>
-            <a class="btn btn-secondary" href="https://github.com/georgenijo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/georgenijo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <button type="button" class="link" id="copy-email" data-copy="george.nijo8@gmail.com">Copy email</button>
+            <a class="link" href="https://github.com/georgenijo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="link" href="https://www.linkedin.com/in/georgenijo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
 
-        <div class="archive-box">
-          <h3>Other views of this site</h3>
+        <div class="archive">
+          <h3 class="label">Other views of this site</h3>
           <ul class="archive-list">
             <li>
               <a href="/factory.html">
@@ -1663,35 +1293,35 @@ footer.site-footer{
   </div>
 </footer>
 
-<!-- ══ DEEP-DIVE PITCH MODAL ══════════════════════════════════════ -->
+<!-- ══ DEEP-DIVE SHEET ════════════════════════════════════════════ -->
 <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <div class="modal-sheet">
     <div class="modal-head">
       <div>
-        <span class="pill pill-accent" id="modal-badge"></span>
+        <span class="label" id="modal-badge"></span>
         <h3 class="modal-title" id="modal-title"></h3>
       </div>
       <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <p id="modal-hook" style="font-size:1.05rem;font-weight:600;margin:0;color:var(--ink)"></p>
+    <p class="modal-hook" id="modal-hook"></p>
     <div class="modal-section">
-      <h4>The Problem &amp; What I Built</h4>
+      <h4 class="label">The Problem &amp; What I Built</h4>
       <p id="modal-story"></p>
     </div>
     <div class="modal-section">
-      <h4>Why It's Hard / Highlights</h4>
+      <h4 class="label">Why It's Hard / Highlights</h4>
       <ul class="modal-bullets" id="modal-highlights"></ul>
     </div>
     <div class="modal-section">
-      <h4>Under the Hood</h4>
-      <div class="project-stats" id="modal-stack" style="margin-bottom:0"></div>
+      <h4 class="label">Under the Hood</h4>
+      <div class="modal-stack" id="modal-stack"></div>
     </div>
     <div class="modal-footer">
       <div class="modal-nav">
-        <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">← Prev</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Next →</button>
+        <button type="button" class="link" id="modal-prev">← Prev</button>
+        <button type="button" class="link" id="modal-next">Next →</button>
       </div>
       <div id="modal-links"></div>
     </div>
@@ -1809,7 +1439,7 @@ footer.site-footer{
 
   function applyThemeIcon() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f0c0a' : '#faf7f2');
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#141210' : '#faf7f2');
     if (themeBtn) themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     if (!themeIcon) return;
     themeIcon.innerHTML = dark
@@ -1833,7 +1463,7 @@ footer.site-footer{
     var maxVal = Math.max.apply(null, MONTHS.map(function(m){ return m[1]; }));
     MONTHS.forEach(function(item) {
       var month = item[0], count = item[1];
-      var pct = count === 0 ? 1.5 : Math.max(3, Math.round((count / maxVal) * 100));
+      var pct = count === 0 ? 0 : Math.max(1.5, (count / maxVal) * 100);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'bar-col' +
@@ -1843,7 +1473,8 @@ footer.site-footer{
       btn.setAttribute('aria-label', month + ': ' + count.toLocaleString('en-US') + ' clean contributions');
       var fill = document.createElement('span');
       fill.className = 'bar-fill';
-      fill.style.height = pct + '%';
+      fill.style.height = pct.toFixed(1) + '%';
+      if (count === 0) fill.style.minHeight = '0';
       btn.appendChild(fill);
 
       function selectBar() {
@@ -1859,6 +1490,9 @@ footer.site-footer{
       btn.addEventListener('click', selectBar);
       barsHost.appendChild(btn);
     });
+    /* The exact table is open for no-JS readers; with the chart drawn it folds away. */
+    var details = document.getElementById('velocity-details');
+    if (details) details.open = false;
   }
 
   /* ── Shelf Category Filters ────────────────────────────────────── */
@@ -1879,7 +1513,7 @@ footer.site-footer{
     });
   });
 
-  /* ── Deep-Dive Pitch Modal ─────────────────────────────────────── */
+  /* ── Deep-Dive Sheet ───────────────────────────────────────────── */
   var modal = document.getElementById('project-modal');
   var modalBadge = document.getElementById('modal-badge');
   var modalTitle = document.getElementById('modal-title');
@@ -1911,14 +1545,13 @@ footer.site-footer{
     modalStack.innerHTML = '';
     p.stack.forEach(function(tech) {
       var span = document.createElement('span');
-      span.className = 'stat-chip';
       span.textContent = tech;
       modalStack.appendChild(span);
     });
     modalLinks.innerHTML = '';
     if (p.linkUrl) {
       var a = document.createElement('a');
-      a.className = 'btn btn-primary btn-sm';
+      a.className = 'link';
       a.href = p.linkUrl;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -1926,7 +1559,7 @@ footer.site-footer{
       modalLinks.appendChild(a);
     } else {
       var note = document.createElement('span');
-      note.className = 'pill';
+      note.className = 'quiet';
       note.textContent = p.linkLabel;
       modalLinks.appendChild(note);
     }
@@ -1999,17 +1632,11 @@ footer.site-footer{
     });
   });
 
-  /* ── Scroll Progress & Active Section Highlight ────────────────── */
-  var progressBar = document.getElementById('progress-bar');
+  /* ── Active Section Highlight ──────────────────────────────────── */
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
-  var railLinks = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
 
   function onScroll() {
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-    if (progressBar) progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-
     var activeId = sections[0] ? sections[0].id : 'overview';
     var offset = window.scrollY + window.innerHeight * 0.35;
     for (var i = 0; i < sections.length; i++) {
@@ -2017,9 +1644,6 @@ footer.site-footer{
     }
     navLinks.forEach(function(a) {
       a.classList.toggle('active', a.getAttribute('data-nav') === activeId);
-    });
-    railLinks.forEach(function(a) {
-      a.classList.toggle('active', a.getAttribute('data-rail') === activeId);
     });
   }
   window.addEventListener('scroll', onScroll, {passive: true});
